@@ -1,0 +1,94 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export default function Events() {
+  const happenings = [
+    {
+      subtitle: "EVERY SATURDAY & SUNDAY",
+      title: "Family Brunch",
+      description:
+        "A relaxed spread of Kenyan and continental favourites — mandazi, eggs your way, fresh juice, pilau, and more. Kids eat free under 5.",
+      time: "9 AM — 2 PM",
+      action: "RESERVE A TABLE →",
+      image: "/images/events/brunch.jpg",
+    },
+    {
+      subtitle: "EVERY FRIDAY & SATURDAY",
+      title: "Nyama Choma Weekend",
+      description:
+        "Our signature outdoor grill fires up every weekend. Fresh goat, chicken, and beef — served with kachumbari, ugali, and cold Tusker straight from the tap.",
+      time: "5 PM — late",
+      action: "JOIN THE GRILL →",
+      image: "/images/events/nyama-choma.jpg",
+    },
+    {
+      subtitle: "PRIVATE BOOKINGS WELCOME",
+      title: "Special Occasions",
+      description:
+        "Birthday parties, private dinners, corporate evenings — our garden and bar can be reserved for your exclusive event. Talk to us and we will make it happen.",
+      time: "By arrangement",
+      action: "ENQUIRE NOW →",
+      image: "/images/events/private-event.jpg",
+    },
+  ];
+
+  return (
+    <section id="events" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
+      <div className="max-w-7xl mx-auto">
+        {/* Center-aligned Section Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
+            WHAT'S ON
+          </span>
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F5F5F0] leading-tight">
+            Weekend happenings <br />
+            <span className="italic font-normal text-[#F5F5F0]">you won't want to miss.</span>
+          </h2>
+        </div>
+
+        {/* 3-Column Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
+          {happenings.map((event, idx) => (
+            <div key={idx} className="flex flex-col text-left">
+              {/* Arched Top Image Container */}
+              <div className="relative aspect-[4/5] w-full rounded-t-[100px] rounded-b-2xl overflow-hidden mb-6 border border-[#1A1A1A]">
+                <Image
+                  src={event.image}
+                  alt={event.title}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              {/* Subtitle & Title */}
+              <span className="text-[9px] uppercase tracking-[0.2em] text-[#D9823B] font-semibold mb-2 block">
+                {event.subtitle}
+              </span>
+              <h3 className="font-serif text-2xl text-[#F5F5F0] font-medium mb-3">
+                {event.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-xs text-[#A3A3A3] leading-relaxed mb-6 font-sans min-h-[60px]">
+                {event.description}
+              </p>
+
+              {/* Time & Action Footer */}
+              <div className="border-t border-[#1A1A1A] pt-4 mt-auto flex items-center justify-between">
+                <span className="text-[10px] uppercase tracking-wider text-[#A3A3A3]">
+                  {event.time}
+                </span>
+                <Link
+                  href="#booking"
+                  className="text-[10px] uppercase tracking-widest text-[#D9823B] hover:text-[#F5F5F0] font-bold transition-colors"
+                >
+                  {event.action}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

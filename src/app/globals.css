@@ -3,17 +3,19 @@
 @layer base {
   :root {
     --bg-puritan: #0A0A0A;
-    --bg-surface: #121212;
-    --bg-card: #1A1A1A;
-    --gold-amber: #D4AF37;
-    --gold-hover: #B8962E;
+    --accent-copper: #D9823B;
+    --accent-hover: #C5702A;
     --text-primary: #F5F5F0;
     --text-muted: #A3A3A3;
   }
 
   body {
-    background-color: var(--bg-puritan);
-    color: var(--text-primary);
+    background-color: #0A0A0A;
+    color: #F5F5F0;
     font-family: var(--font-sans), sans-serif;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif), serif;
   }
 }
