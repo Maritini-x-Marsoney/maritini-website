@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/config/siteData";
 
 export default function Navbar() {
@@ -11,14 +12,16 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-[#1A1A1A]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
         
-        {/* Brand Logo */}
-        <Link href="/" className="flex flex-col">
-          <span className="font-serif text-2xl md:text-3xl tracking-tight text-[#F5F5F0] font-bold">
-            Maritini
-          </span>
-          <span className="text-[9px] uppercase tracking-[0.25em] text-[#D9823B] -mt-1 font-sans font-medium">
-            Lounge & Garden
-          </span>
+        {/* Brand Logo Image */}
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/images/Maritini logo.png"
+            alt="Maritini Lounge & Garden Logo"
+            width={180}
+            height={50}
+            priority={true} // High LCP priority, eager load above fold
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -34,7 +37,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* CTA Button matching Hero */}
+        {/* CTA Button */}
         <div className="hidden md:block">
           <Link
             href="#booking"
