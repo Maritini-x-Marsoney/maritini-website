@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/config/siteData";
 
 export default function Footer() {
+  const googleMapUrl =
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.6247041347206!2d34.56086957453297!3d0.5644606635977603!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1781d73478f354ad%3A0x7f923d58a8313747!2sThe%20Maritini%20Lounge%20and%20Garden%20Restaurant!5e0!3m2!1sen!2ske!4v1793467073035!5m2!1sen!2ske";
+
   return (
     <footer className="bg-[#0A0A0A] border-t border-[#1A1A1A] pt-24 pb-12 px-6 lg:px-12 text-left">
       <div className="max-w-7xl mx-auto">
@@ -46,16 +51,26 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Map Frame Embed */}
+          {/* Exact Location Google Map Frame */}
           <div className="lg:col-span-7 bg-[#121212] border border-[#1A1A1A] rounded-3xl overflow-hidden h-[350px] lg:h-[420px] relative">
+            <a
+              href="https://maps.google.com/?q=The+Maritini+Lounge+and+Garden+Restaurant+Bungoma"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-4 left-4 z-10 bg-[#0A0A0A]/90 border border-[#262626] text-[#F5F5F0] hover:text-[#D9823B] text-[10px] uppercase tracking-widest px-4 py-2 rounded-lg backdrop-blur-md transition-colors"
+            >
+              Open in Maps ↗
+            </a>
+
             <iframe
-              title="Mairitini Location Map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.228588825227!2d34.5583!3d0.5635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMzMnNDguNiJOIDM0wrAzMyczMC4wIkU!5e0!3m2!1sen!2ske!4v1700000000000"
+              title="The Maritini Lounge and Garden Restaurant Map"
+              src={googleMapUrl}
               width="100%"
               height="100%"
-              style={{ border: 0, filter: "grayscale(100%) invert(90%) contrast(120%)" }}
-              allowFullScreen={false}
+              style={{ border: 0 }}
+              allowFullScreen
               loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>
