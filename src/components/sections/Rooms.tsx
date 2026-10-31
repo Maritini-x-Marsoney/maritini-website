@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/siteData";
+import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function Rooms() {
   const [activeTab, setActiveTab] = useState(0);
@@ -11,7 +11,7 @@ export default function Rooms() {
 
   return (
     <section id="rooms" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto text-left">
         {/* Header */}
         <div className="mb-12">
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
@@ -26,13 +26,13 @@ export default function Rooms() {
           </p>
         </div>
 
-        {/* Room Tabs */}
+        {/* Room Category Tabs */}
         <div className="flex border-b border-[#1A1A1A] gap-8 mb-10 overflow-x-auto">
           {siteConfig.rooms.map((room, idx) => (
             <button
               key={room.id}
               onClick={() => setActiveTab(idx)}
-              className={`pb-4 text-xs uppercase tracking-widest font-medium transition-all relative whitespace-nowrap ${
+              className={`pb-4 text-xs uppercase tracking-widest font-bold transition-all relative whitespace-nowrap ${
                 activeTab === idx
                   ? "text-[#D9823B] border-b-2 border-[#D9823B]"
                   : "text-[#A3A3A3] hover:text-[#F5F5F0]"
@@ -45,15 +45,20 @@ export default function Rooms() {
 
         {/* Selected Room Showcase Card */}
         <div className="bg-[#121212] border border-[#1A1A1A] rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0">
+          
+          {/* Optimized Picture Container */}
           <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px]">
-            <Image
-              src={currentRoom.image}
+            <OptimizedPicture
+              avifSrc={`/images/rooms/${currentRoom.id}.avif`}
+              webpSrc={`/images/rooms/${currentRoom.id}.webp`}
+              fallbackSrc={`/images/rooms/${currentRoom.id}.jpg`}
               alt={currentRoom.name}
-              fill
-              className="object-cover"
+              eager={false} // Lazy loads below the fold
+              className="w-full h-full object-cover"
             />
           </div>
 
+          {/* Details Column */}
           <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between">
             <div>
               <h3 className="font-serif text-3xl md:text-4xl text-[#F5F5F0] mb-4">
