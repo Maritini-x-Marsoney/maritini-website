@@ -7,6 +7,7 @@ import Menu from "@/components/sections/Menu";
 import Garden from "@/components/sections/Garden";
 import LiveMusic from "@/components/sections/LiveMusic";
 import Events from "@/components/sections/Events";
+import CarWash from "@/components/sections/CarWash";
 import Booking from "@/components/sections/Booking";
 import Instagram from "@/components/sections/Instagram";
 import Footer from "@/components/layout/Footer";
@@ -24,6 +25,7 @@ export default function Home() {
       <Garden />
       <LiveMusic />
       <Events />
+      <CarWash />
       <Booking />
       <Instagram />
       <Footer />

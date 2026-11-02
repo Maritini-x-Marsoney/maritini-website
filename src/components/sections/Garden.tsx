@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function Garden() {
   return (
     <section id="garden" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-6">
+        {/* Left Column: Details & CTAs */}
+        <div className="lg:col-span-6 text-left">
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
             The Garden
           </span>
@@ -36,12 +37,15 @@ export default function Garden() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative aspect-[4/5] rounded-3xl overflow-hidden">
-          <Image
-            src="/images/garden/open-air-terrace.jpg"
+        {/* Right Column: Multi-Format Optimized Image Banner */}
+        <div className="lg:col-span-6 relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#1A1A1A]">
+          <OptimizedPicture
+            avifSrc="/images/garden/garden.avif"
+            webpSrc="/images/garden/garden.webp"
+            fallbackSrc="/images/garden/garden.jpg"
             alt="Spacious open-air garden at Maritini Lounge"
-            fill
-            className="object-cover"
+            eager={false}
+            className="w-full h-full object-cover"
           />
         </div>
       </div>

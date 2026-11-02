@@ -1,34 +1,34 @@
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function Events() {
   const happenings = [
     {
+      id: "brunch",
       subtitle: "EVERY SATURDAY & SUNDAY",
       title: "Family Brunch",
       description:
         "A relaxed spread of Kenyan and continental favourites — mandazi, eggs your way, fresh juice, pilau, and more. Kids eat free under 5.",
       time: "9 AM — 2 PM",
       action: "RESERVE A TABLE →",
-      image: "/images/events/brunch.jpg",
     },
     {
+      id: "nyama-choma",
       subtitle: "EVERY FRIDAY & SATURDAY",
       title: "Nyama Choma Weekend",
       description:
         "Our signature outdoor grill fires up every weekend. Fresh goat, chicken, and beef — served with kachumbari, ugali, and cold Tusker straight from the tap.",
       time: "5 PM — late",
       action: "JOIN THE GRILL →",
-      image: "/images/events/nyama-choma.jpg",
     },
     {
+      id: "private-event",
       subtitle: "PRIVATE BOOKINGS WELCOME",
       title: "Special Occasions",
       description:
         "Birthday parties, private dinners, corporate evenings — our garden and bar can be reserved for your exclusive event. Talk to us and we will make it happen.",
       time: "By arrangement",
       action: "ENQUIRE NOW →",
-      image: "/images/events/private-event.jpg",
     },
   ];
 
@@ -48,45 +48,57 @@ export default function Events() {
 
         {/* 3-Column Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
-          {happenings.map((event, idx) => (
-            <div key={idx} className="flex flex-col text-left">
-              {/* Arched Top Image Container */}
-              <div className="relative aspect-[4/5] w-full rounded-t-[100px] rounded-b-2xl overflow-hidden mb-6 border border-[#1A1A1A]">
-                <Image
-                  src={event.image}
-                  alt={event.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
+          {happenings.map((event, index) => {
+            // Check if it's the middle card (index 1)
+            const isMiddle = index === 1;
 
-              {/* Subtitle & Title */}
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#D9823B] font-semibold mb-2 block">
-                {event.subtitle}
-              </span>
-              <h3 className="font-serif text-2xl text-[#F5F5F0] font-medium mb-3">
-                {event.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-xs text-[#A3A3A3] leading-relaxed mb-6 font-sans min-h-[60px]">
-                {event.description}
-              </p>
-
-              {/* Time & Action Footer */}
-              <div className="border-t border-[#1A1A1A] pt-4 mt-auto flex items-center justify-between">
-                <span className="text-[10px] uppercase tracking-wider text-[#A3A3A3]">
-                  {event.time}
-                </span>
-                <Link
-                  href="#booking"
-                  className="text-[10px] uppercase tracking-widest text-[#D9823B] hover:text-[#F5F5F0] font-bold transition-colors"
+            return (
+              <div key={event.id} className="flex flex-col text-left">
+                {/* Dynamically inverted arched borders applied below */}
+                <div 
+                  className={`
+                    relative aspect-[4/5] w-full overflow-hidden mb-6 border border-[#1A1A1A]
+                    ${isMiddle ? "rounded-b-[100px] rounded-t-2xl" : "rounded-t-[100px] rounded-b-2xl"}
+                  `}
                 >
-                  {event.action}
-                </Link>
+                  <OptimizedPicture
+                    avifSrc={`/images/events/${event.id}.avif`}
+                    webpSrc={`/images/events/${event.id}.webp`}
+                    fallbackSrc={`/images/events/${event.id}.jpg`}
+                    alt={event.title}
+                    eager={false}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* Subtitle & Title */}
+                <span className="text-[9px] uppercase tracking-[0.2em] text-[#D9823B] font-semibold mb-2 block">
+                  {event.subtitle}
+                </span>
+                <h3 className="font-serif text-2xl text-[#F5F5F0] font-medium mb-3">
+                  {event.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-xs text-[#A3A3A3] leading-relaxed mb-6 font-sans min-h-[60px]">
+                  {event.description}
+                </p>
+
+                {/* Time & Action Footer */}
+                <div className="border-t border-[#1A1A1A] pt-4 mt-auto flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-wider text-[#A3A3A3]">
+                    {event.time}
+                  </span>
+                  <Link
+                    href="#booking"
+                    className="text-[10px] uppercase tracking-widest text-[#D9823B] hover:text-[#F5F5F0] font-bold transition-colors"
+                  >
+                    {event.action}
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

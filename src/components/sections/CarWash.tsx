@@ -1,0 +1,88 @@
+import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
+
+export default function CarWash() {
+  const services = [
+    { title: "Exterior Wash & Rinse", price: "KSh 300" },
+    { title: "Full Wash + Interior Vacuum", price: "KSh 500" },
+    { title: "Full Wash + Polish", price: "KSh 800" },
+    { title: "Engine Wash (on request)", price: "KSh 400" },
+  ];
+
+  return (
+    <section id="carwash" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left Visual Container */}
+        <div className="lg:col-span-6 relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#1A1A1A] bg-[#121212] flex items-center justify-center p-8 group">
+          {/* Background Image / Overlay */}
+          <OptimizedPicture
+            avifSrc="/images/carwash/clean-car.avif"
+            webpSrc="/images/carwash/clean-car.webp"
+            fallbackSrc="/images/carwash/clean-car.jpg"
+            alt="Maritini Car Wash Service"
+            eager={false}
+            className="w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-700"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/60 to-transparent pointer-events-none" />
+
+          {/* Centered Decorative Icon & Badge */}
+          <div className="relative z-10 text-center flex flex-col items-center">
+            <div className="w-20 h-20 rounded-full border border-[#D9823B]/40 flex items-center justify-center mb-6 bg-[#0A0A0A]/60 backdrop-blur-sm">
+              <svg
+                className="w-10 h-10 text-[#D9823B]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.75a1.5 1.5 0 01-1.5-1.5V14.25m19.5 4.5a1.5 1.5 0 003 0m-3 0a1.5 1.5 0 013 0m-3 0h-6m9 0h1.5e1.5 1.5 0 001.5-1.5V14.25m-19.5 0l1.406-4.218A2.25 2.25 0 015.76 8.25h12.48a2.25 2.25 0 012.104 1.532L21.75 14.25m-19.5 0h19.5"
+                />
+              </svg>
+            </div>
+            <h3 className="font-serif italic text-3xl text-[#F5F5F0] mb-2">
+              Sparkling clean.
+            </h3>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#A3A3A3] font-medium">
+              WHILE YOU RELAX INSIDE
+            </span>
+          </div>
+        </div>
+
+        {/* Right Details Column */}
+        <div className="lg:col-span-6 text-left">
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
+            CAR WASH
+          </span>
+          <h2 className="font-serif text-4xl md:text-6xl text-[#F5F5F0] leading-tight mb-4">
+            Drop your keys. <br />
+            <span className="italic font-normal text-[#F5F5F0]">We've got it.</span>
+          </h2>
+          <p className="text-[#A3A3A3] text-sm md:text-base leading-relaxed mb-8">
+            Leave your car with us while you eat, drink, or relax in the garden. Our car wash service gives your vehicle a proper clean — inside or out — while you enjoy the lounge.
+          </p>
+
+          {/* Pricing Table */}
+          <div className="divide-y divide-[#1A1A1A] border-y border-[#1A1A1A] mb-8">
+            {services.map((item, idx) => (
+              <div key={idx} className="py-4 flex justify-between items-center">
+                <span className="text-sm font-sans text-[#F5F5F0]">
+                  {item.title}
+                </span>
+                <span className="text-sm font-serif text-[#D9823B] font-semibold">
+                  {item.price}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <span className="text-[10px] uppercase tracking-[0.2em] text-[#A3A3A3] font-medium block">
+            AVAILABLE DAILY · NO APPOINTMENT NEEDED
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
