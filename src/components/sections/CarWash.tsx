@@ -13,20 +13,20 @@ export default function CarWash() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Visual Container */}
         <div className="lg:col-span-6 relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#1A1A1A] bg-[#121212] flex items-center justify-center p-8 group">
-          {/* Background Image / Overlay */}
+          {/* Background Image / Added absolute class here */}
           <OptimizedPicture
             avifSrc="/images/carwash/clean-car.avif"
             webpSrc="/images/carwash/clean-car.webp"
             fallbackSrc="/images/carwash/clean-car.jpg"
             alt="Maritini Car Wash Service"
             eager={false}
-            className="w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-700"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-700"
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/60 to-transparent pointer-events-none" />
 
           {/* Centered Decorative Icon & Badge */}
-          <div className="relative z-10 text-center flex flex-col items-center">
+          <div className="relative z-10 text-center flex flex-col items-center justify-center">
             <div className="w-20 h-20 rounded-full border border-[#D9823B]/40 flex items-center justify-center mb-6 bg-[#0A0A0A]/60 backdrop-blur-sm">
               <svg
                 className="w-10 h-10 text-[#D9823B]"
@@ -38,7 +38,7 @@ export default function CarWash() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.75a1.5 1.5 0 01-1.5-1.5V14.25m19.5 4.5a1.5 1.5 0 003 0m-3 0a1.5 1.5 0 013 0m-3 0h-6m9 0h1.5e1.5 1.5 0 001.5-1.5V14.25m-19.5 0l1.406-4.218A2.25 2.25 0 015.76 8.25h12.48a2.25 2.25 0 012.104 1.532L21.75 14.25m-19.5 0h19.5"
+                  d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.75a1.5 1.5 0 01-1.5-1.5V14.25m19.5 4.5a1.5 1.5 0 003 0m-3 0a1.5 1.5 0 013 0m-3 0h-6m9 0h1.5A1.5 1.5 0 0022 17.25V14.25m-19.5 0l1.406-4.218A2.25 2.25 0 015.76 8.25h12.48a2.25 2.25 0 012.104 1.532L21.75 14.25m-19.5 0h19.5"
                 />
               </svg>
             </div>
