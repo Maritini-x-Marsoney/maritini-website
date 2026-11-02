@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function LiveMusic() {
   const pills = [
@@ -13,14 +13,20 @@ export default function LiveMusic() {
     <section className="bg-[#0A0A0A] py-16 px-6 lg:px-12 border-b border-[#1A1A1A]">
       <div className="max-w-7xl mx-auto">
         <div className="relative rounded-3xl overflow-hidden min-h-[500px] flex items-center p-8 sm:p-12 lg:p-16 border border-[#1A1A1A]">
-          {/* Background Image */}
-          <Image
-            src="/images/events/live-music-bg.jpg"
-            alt="Live music at Maritini"
-            fill
-            className="object-cover opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent" />
+          
+          {/* Multi-Format Optimized Background Image */}
+          <div className="absolute inset-0 z-0">
+            <OptimizedPicture
+              avifSrc="/images/livemusic/bg.avif"
+              webpSrc="/images/livemusic/bg.webp"
+              fallbackSrc="/images/livemusic/bg.jpg"
+              alt="Live music at Maritini"
+              eager={false}
+              className="w-full h-full object-cover opacity-35"
+            />
+          </div>
+
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent z-0" />
 
           {/* Content Overlays */}
           <div className="relative z-10 max-w-xl text-left">

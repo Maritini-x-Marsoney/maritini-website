@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function Bar() {
   const barOfferings = [
@@ -14,21 +14,23 @@ export default function Bar() {
     <section id="bar" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Visual Banner */}
-        <div className="lg:col-span-6 relative aspect-[4/5] rounded-3xl overflow-hidden">
-          <Image
-            src="/images/bar/cocktails.jpg"
+        <div className="lg:col-span-6 relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#1A1A1A]">
+          <OptimizedPicture
+            avifSrc="/images/bar/bar.avif"
+            webpSrc="/images/bar/bar.webp"
+            fallbackSrc="/images/bar/bar.png"
             alt="Cold drinks at Maritini Lounge Bar"
-            fill
-            className="object-cover"
+            eager={false}
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-transparent to-transparent pointer-events-none" />
           <p className="absolute bottom-6 left-6 font-serif italic text-lg text-[#F5F5F0]">
             "Cold drinks. Good vibes."
           </p>
         </div>
 
         {/* Right Details */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 text-left">
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
             The Bar
           </span>
