@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "The Maritini Lounge & Garden Restaurant",
   location: "Bungoma Town, Bungoma County, Kenya",
-  whatsapp: "+254700000000",
+  whatsapp: "+254740647011",
   email: "info@maritinilounge.co.ke",
   hours: "Open daily: 8 AM - late",
   
