@@ -3,23 +3,23 @@ import { OptimizedPicture } from "../ui/OptimizedMedia";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#0A0A0A] flex flex-col justify-between pt-24 pb-12">
+    <section className="relative min-h-screen w-full overflow-hidden bg-[#1A1C22] flex flex-col justify-between pt-24 pb-12">
       {/* High-Performance Hero Background Image */}
       <div className="absolute inset-0 z-0">
         <OptimizedPicture
           avifSrc="/images/hero/The Maritini.avif"
           webpSrc="/images/hero/The Maritini.webp"
-          fallbackSrc="/images/hero/The Maritini.png" // Fixed folder path & extension
+          fallbackSrc="/images/hero/The Maritini.png"
           alt="Maritini Lounge & Garden Restaurant"
           eager={true}
           className="w-full h-full object-cover opacity-80 brightness-90 contrast-105"
         />
 
-        {/* 1. Left-heavy gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/75 to-transparent z-10" />
+        {/* 1. Left-heavy gradient overlay using Deep Canvas #1A1C22 */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A1C22] via-[#1A1C22]/80 to-transparent z-10" />
 
-        {/* 2. Top-to-bottom transition gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/60 via-transparent to-[#0A0A0A] z-10" />
+        {/* 2. Top-to-bottom transition gradient using Deep Canvas #1A1C22 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1A1C22]/60 via-transparent to-[#1A1C22] z-10" />
       </div>
 
       {/* Main Hero Banner Content */}
@@ -36,20 +36,20 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="text-[#A3A3A3] text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed font-sans mb-10">
+          <p className="text-[#A7A9AD] text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed font-sans mb-10">
             Authentic Kenyan food, signature cocktails, a spacious open-air garden, live entertainment, and nearby stays - Maritini is Bungoma's place to unwind.
           </p>
 
           <div className="flex flex-wrap items-center gap-6">
             <Link
               href="#rooms"
-              className="bg-[#D9823B] hover:bg-[#C5702A] text-[#0A0A0A] font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all shadow-lg"
+              className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all shadow-lg"
             >
               Reserve a Room
             </Link>
             <Link
               href="#events"
-              className="text-[#A3A3A3] hover:text-[#F5F5F0] font-medium text-xs uppercase tracking-widest transition-colors flex items-center gap-2 group"
+              className="text-[#A7A9AD] hover:text-[#F5F5F0] font-medium text-xs uppercase tracking-widest transition-colors flex items-center gap-2 group"
             >
               See Weekend Events <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
