@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { siteConfig } from "@/config/siteData";
 
 export default function Menu() {
@@ -18,7 +19,7 @@ export default function Menu() {
     <section id="menu" className="bg-[#1A1C22] py-24 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left Side Titles */}
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 text-left">
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
             Eat & Drink
           </span>
@@ -29,9 +30,19 @@ export default function Menu() {
           <p className="text-[#A7A9AD] text-sm leading-relaxed mb-8 font-light">
             Authentic Kenyan plates, nyama choma, kuku kienyeji, pilau, pizza, signature cocktails, and fresh pours. Our kitchen keeps things generous and full of flavour.
           </p>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9823B] font-medium block">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9823B] font-medium block mb-8">
             Kitchen Open Daily · 8 AM — 10 PM
           </span>
+
+          {/* Added Left Column CTA */}
+          <div>
+            <Link
+              href="#booking"
+              className="inline-flex items-center gap-2 border border-[#D9823B] text-[#D9823B] hover:bg-[#D9823B] hover:text-[#1A1C22] transition-all text-xs uppercase tracking-widest font-bold px-7 py-3.5 rounded-full"
+            >
+              Explore the Full Menu <span>→</span>
+            </Link>
+          </div>
         </div>
 
         {/* Right Side Menu Card Container */}
@@ -55,7 +66,7 @@ export default function Menu() {
           <div className="space-y-6 divide-y divide-white/10">
             {items.map((item, idx) => (
               <div key={idx} className={`${idx !== 0 ? "pt-6" : ""} flex justify-between items-start gap-4`}>
-                <div>
+                <div className="text-left">
                   <h3 className="font-serif text-xl text-[#F5F5F0] mb-1">
                     {item.name}
                   </h3>
@@ -70,9 +81,18 @@ export default function Menu() {
             ))}
           </div>
 
-          <p className="text-[11px] italic font-serif text-[#A7A9AD] mt-8 pt-4 border-t border-white/10">
-            Menu availability and prices may change with the season.
-          </p>
+          {/* Updated Footer Bar matching new design screenshot */}
+          <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[11px]">
+            <span className="italic font-serif text-[#A7A9AD]">
+              A taste of the full selection
+            </span>
+            <Link
+              href="#booking"
+              className="text-[#D9823B] hover:text-[#F5F5F0] uppercase tracking-widest font-bold transition-colors flex items-center gap-1"
+            >
+              View Every Item <span>→</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
