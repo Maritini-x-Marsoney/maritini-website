@@ -10,9 +10,9 @@ export default function LiveMusic() {
   ];
 
   return (
-    <section className="bg-[#0A0A0A] py-16 px-6 lg:px-12 border-b border-[#1A1A1A]">
+    <section className="bg-[#1A1C22] py-16 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto">
-        <div className="relative rounded-3xl overflow-hidden min-h-[500px] flex items-center p-8 sm:p-12 lg:p-16 border border-[#1A1A1A]">
+        <div className="relative rounded-3xl overflow-hidden min-h-[500px] flex items-center p-8 sm:p-12 lg:p-16 border border-white/10 shadow-2xl">
           
           {/* Multi-Format Optimized Background Image */}
           <div className="absolute inset-0 z-0">
@@ -22,11 +22,12 @@ export default function LiveMusic() {
               fallbackSrc="/images/livemusic/bg.jpg"
               alt="Live music at Maritini"
               eager={false}
-              className="w-full h-full object-cover opacity-35"
+              className="w-full h-full object-cover opacity-40"
             />
           </div>
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent z-0" />
+          {/* Left-heavy Gradient Overlay using Deep Canvas #1A1C22 */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1A1C22] via-[#1A1C22]/85 to-transparent z-0" />
 
           {/* Content Overlays */}
           <div className="relative z-10 max-w-xl text-left">
@@ -38,7 +39,7 @@ export default function LiveMusic() {
               Cold drinks. <br />
               <span className="italic font-normal text-[#F5F5F0]">Live sound.</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[#A3A3A3] leading-relaxed mb-8 max-w-md">
+            <p className="text-xs sm:text-sm text-[#A7A9AD] leading-relaxed mb-8 max-w-md font-light">
               There is always something happening: open mic sessions Monday through Thursday, then live Rhumba every Friday and Saturday. Come early for happy hour and stay for the music.
             </p>
 
@@ -47,7 +48,7 @@ export default function LiveMusic() {
               {pills.map((pill, idx) => (
                 <span
                   key={idx}
-                  className="bg-[#121212]/80 border border-[#262626] text-[#F5F5F0] text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-medium"
+                  className="bg-[#30333B]/80 border border-white/10 text-[#F5F5F0] text-[10px] uppercase tracking-widest px-4 py-2 rounded-full font-medium backdrop-blur-sm"
                 >
                   {pill}
                 </span>
@@ -56,7 +57,7 @@ export default function LiveMusic() {
 
             <Link
               href="#booking"
-              className="inline-block bg-[#D9823B] hover:bg-[#C5702A] text-[#0A0A0A] font-bold text-xs uppercase tracking-widest px-8 py-3.5 rounded-full transition-all"
+              className="inline-block bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-8 py-3.5 rounded-full transition-all shadow-md"
             >
               Reserve a Table
             </Link>

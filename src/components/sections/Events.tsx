@@ -33,7 +33,7 @@ export default function Events() {
   ];
 
   return (
-    <section id="events" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
+    <section id="events" className="bg-[#24272E] py-24 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto">
         {/* Center-aligned Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -57,7 +57,7 @@ export default function Events() {
                 {/* Dynamically inverted arched borders applied below */}
                 <div 
                   className={`
-                    relative aspect-[4/5] w-full overflow-hidden mb-6 border border-[#1A1A1A]
+                    relative aspect-[4/5] w-full overflow-hidden mb-6 border border-white/10 shadow-lg
                     ${isMiddle ? "rounded-b-[100px] rounded-t-2xl" : "rounded-t-[100px] rounded-b-2xl"}
                   `}
                 >
@@ -80,13 +80,13 @@ export default function Events() {
                 </h3>
 
                 {/* Description */}
-                <p className="text-xs text-[#A3A3A3] leading-relaxed mb-6 font-sans min-h-[60px]">
+                <p className="text-xs text-[#A7A9AD] leading-relaxed mb-6 font-sans font-light min-h-[60px]">
                   {event.description}
                 </p>
 
                 {/* Time & Action Footer */}
-                <div className="border-t border-[#1A1A1A] pt-4 mt-auto flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-wider text-[#A3A3A3]">
+                <div className="border-t border-white/10 pt-4 mt-auto flex items-center justify-between">
+                  <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD]">
                     {event.time}
                   </span>
                   <Link
