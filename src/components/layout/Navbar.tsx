@@ -11,7 +11,6 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Toggle solid background after scrolling past 50px
       if (window.scrollY > 50) {
         setIsScrolled(true);
       } else {
@@ -23,18 +22,30 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Prevent background scrolling when menu drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+        isScrolled || mobileMenuOpen
           ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[#1A1A1A] shadow-lg"
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between relative z-50">
         
         {/* Brand Logo Image */}
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
           <Image
             src="/images/Maritini logo.png"
             alt="Maritini Lounge & Garden Logo"
@@ -71,8 +82,9 @@ export default function Navbar() {
         {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-[#F5F5F0] p-2 focus:outline-none"
+          className="md:hidden text-[#F5F5F0] p-2 focus:outline-none relative z-50 cursor-pointer"
           aria-label="Toggle menu"
+          type="button"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {mobileMenuOpen ? (
@@ -84,28 +96,36 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#121212] border-b border-[#1A1A1A] px-6 py-6 space-y-4">
+      {/* Modern Fixed Full-Height Mobile Drawer */}
+      <div
+        className={`fixed inset-x-0 top-0 bottom-0 bg-[#0A0A0A] z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
+          mobileMenuOpen 
+            ? "opacity-100 translate-y-0 pointer-events-auto" 
+            : "opacity-0 -translate-y-10 pointer-events-none"
+        }`}
+        style={{ height: "100vh" }}
+      >
+        <div className="flex flex-col space-y-6 text-center w-full max-w-xs mx-auto">
           {siteConfig.navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm uppercase tracking-widest text-[#F5F5F0] hover:text-[#D9823B]"
+              className="block text-base uppercase tracking-[0.2em] font-medium text-[#F5F5F0] hover:text-[#D9823B] transition-colors py-2"
             >
               {link.label}
             </Link>
           ))}
+          
           <Link
             href="#booking"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-center bg-[#D9823B] text-[#0A0A0A] font-bold text-xs uppercase tracking-widest py-3 rounded-full mt-4"
+            className="block text-center bg-[#D9823B] text-black font-bold text-xs uppercase tracking-widest py-4 rounded-full mt-8 shadow-lg"
           >
             Book Now
           </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 }

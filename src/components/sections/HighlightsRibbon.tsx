@@ -1,11 +1,11 @@
 export default function HighlightsRibbon() {
   const items = [
-    { num: "01", title: "Open-air Garden", desc: "Terrace & ample parking" },
+    { num: "01", title: "Garden restaurant", desc: "Terrace & ample parking" },
     { num: "02", title: "Kenyan Kitchen", desc: "Local favourites & choma" },
     { num: "03", title: "Live Rhumba", desc: "Every Friday & Saturday" },
-    { num: "04", title: "Open Mic", desc: "Monday through Thursday" },
+    { num: "04", title: "Open Mic", desc: "Acoustic Music on Wednesdays" },
     { num: "05", title: "Live EPL", desc: "Big-screen match days" },
-    { num: "06", title: "Happy Hour", desc: "Daily until 7 PM" },
+    { num: "06", title: "Pack & Chill", desc: "DriveIns on Select days" },
   ];
 
   return (

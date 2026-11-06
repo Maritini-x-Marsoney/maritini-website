@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { OptimizedPicture } from "../ui/OptimizedMedia";
 
 export default function Hero() {
@@ -8,25 +7,29 @@ export default function Hero() {
       {/* High-Performance Hero Background Image */}
       <div className="absolute inset-0 z-0">
         <OptimizedPicture
-          avifSrc="/images/hero/hero.avif"
-          webpSrc="/images/hero/hero.webp"
-          fallbackSrc="/images/hero.jpg"
-          alt="Mairitini Lounge & Garden Restaurant"
-          eager={true} // High LCP priority, eager load above fold
-          className="w-full h-full object-cover opacity-30 brightness-75 contrast-110"
+          avifSrc="/images/hero/The Maritini.avif"
+          webpSrc="/images/hero/The Maritini.webp"
+          fallbackSrc="/images/hero/The Maritini.png" // Fixed folder path & extension
+          alt="Maritini Lounge & Garden Restaurant"
+          eager={true}
+          className="w-full h-full object-cover opacity-80 brightness-90 contrast-105"
         />
-        {/* Dark overlay to ensure crisp readability for text */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/60 to-[#0A0A0A]/40" />
+
+        {/* 1. Left-heavy gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/75 to-transparent z-10" />
+
+        {/* 2. Top-to-bottom transition gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/60 via-transparent to-[#0A0A0A] z-10" />
       </div>
 
       {/* Main Hero Banner Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex-1 flex flex-col justify-center text-left">
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex-1 flex flex-col justify-center text-left">
         <div className="max-w-4xl">
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-6">
             Bungoma, Kenya · Est. with Love
           </span>
 
-          <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[105px] text-[#F5F5F0] leading-[0.98] tracking-tight mb-8">
+          <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[105px] text-[#F5F5F0] leading-[0.98] tracking-tight mb-8 drop-shadow-md">
             Your home <br className="hidden sm:inline" />
             <span className="italic font-normal text-[#F5F5F0]">
               away from home.

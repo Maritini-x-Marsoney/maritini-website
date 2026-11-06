@@ -72,7 +72,7 @@ export default function Booking() {
       messageDetails += `%0A📝 *SPECIAL REQUESTS:* ${formData.specialRequests}`;
     }
 
-    const message = `Hello Maritini Lounge,%0A%0AI would like to submit a new reservation request:%0A%0A*${typeLabel}*%0A${messageDetails}`;
+    const message = `Hello Maritini Lounge,%0A%0AI would like to make a reservation:%0A%0A*${typeLabel}*%0A${messageDetails}`;
     const cleanPhone = siteConfig.whatsapp.replace(/\+/g, "");
 
     window.open(`https://wa.me/${cleanPhone}?text=${message}`, "_blank");
