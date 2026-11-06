@@ -79,7 +79,7 @@ export default function Booking() {
   };
 
   return (
-    <section id="booking" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
+    <section id="booking" className="bg-[#1A1C22] py-24 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-4xl mx-auto text-left">
         {/* Header */}
         <div className="mb-12">
@@ -89,7 +89,7 @@ export default function Booking() {
           <h2 className="font-serif text-4xl md:text-6xl text-[#F5F5F0] leading-tight mb-4">
             Book ahead online.
           </h2>
-          <p className="text-xs sm:text-sm text-[#A3A3A3]">
+          <p className="text-xs sm:text-sm text-[#A7A9AD] font-light">
             Reserve a room, a table, or an event, then we'll confirm by phone or WhatsApp.
           </p>
           <a
@@ -103,11 +103,11 @@ export default function Booking() {
         </div>
 
         {/* Tab Selector */}
-        <div className="flex border-b border-[#1A1A1A] mb-8">
+        <div className="flex border-b border-white/10 mb-8">
           <button
             onClick={() => setActiveTab("room")}
             className={`pb-3 pr-8 text-xs uppercase tracking-widest font-bold transition-colors ${
-              activeTab === "room" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A3A3A3]"
+              activeTab === "room" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A7A9AD] hover:text-[#F5F5F0]"
             }`}
           >
             Room Booking
@@ -115,7 +115,7 @@ export default function Booking() {
           <button
             onClick={() => setActiveTab("table")}
             className={`pb-3 px-8 text-xs uppercase tracking-widest font-bold transition-colors ${
-              activeTab === "table" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A3A3A3]"
+              activeTab === "table" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A7A9AD] hover:text-[#F5F5F0]"
             }`}
           >
             Table / Brunch
@@ -123,7 +123,7 @@ export default function Booking() {
           <button
             onClick={() => setActiveTab("event")}
             className={`pb-3 pl-8 text-xs uppercase tracking-widest font-bold transition-colors ${
-              activeTab === "event" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A3A3A3]"
+              activeTab === "event" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A7A9AD] hover:text-[#F5F5F0]"
             }`}
           >
             Private Event
@@ -131,12 +131,12 @@ export default function Booking() {
         </div>
 
         {/* Form Container */}
-        <form onSubmit={handleWhatsAppSubmit} className="bg-[#121212] border border-[#1A1A1A] rounded-2xl p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleWhatsAppSubmit} className="bg-[#30333B] bg-gradient-to-br from-[#30333B] via-[#24272E] to-[#1A1C22] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
           
           {/* Row 1: Contact Info (3 Columns) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+              <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                 FULL NAME
               </label>
               <input
@@ -145,11 +145,11 @@ export default function Booking() {
                 placeholder="e.g. John Otieno"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] placeholder-[#A7A9AD]/50 focus:border-[#D9823B] focus:outline-none"
               />
             </div>
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+              <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                 PHONE NUMBER
               </label>
               <input
@@ -158,11 +158,11 @@ export default function Booking() {
                 placeholder="+254 7XX XXX XXX"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] placeholder-[#A7A9AD]/50 focus:border-[#D9823B] focus:outline-none"
               />
             </div>
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+              <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                 EMAIL ADDRESS (OPTIONAL)
               </label>
               <input
@@ -170,7 +170,7 @@ export default function Booking() {
                 placeholder="john@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] placeholder-[#A7A9AD]/50 focus:border-[#D9823B] focus:outline-none"
               />
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function Booking() {
           {activeTab === "room" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   CHECK-IN DATE
                 </label>
                 <input
@@ -189,11 +189,11 @@ export default function Booking() {
                   onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
                   value={formData.checkIn}
                   onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
                 />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   CHECK-OUT DATE
                 </label>
                 <input
@@ -203,17 +203,17 @@ export default function Booking() {
                   onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
                   value={formData.checkOut}
                   onChange={(e) => setFormData({ ...formData, checkOut: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
                 />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   ROOM TYPE
                 </label>
                 <select
                   value={formData.roomType}
                   onChange={(e) => setFormData({ ...formData, roomType: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
                   <option>Standard Room — KSh 3,500</option>
                   <option>Deluxe Room — KSh 5,000</option>
@@ -221,13 +221,13 @@ export default function Booking() {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   GUESTS
                 </label>
                 <select
                   value={formData.guests}
                   onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
                   <option>1 guest</option>
                   <option>2 guests</option>
@@ -241,7 +241,7 @@ export default function Booking() {
           {activeTab === "table" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   RESERVATION DATE
                 </label>
                 <input
@@ -251,11 +251,11 @@ export default function Booking() {
                   onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
                   value={formData.checkIn}
                   onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
                 />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   ESTIMATED ARRIVAL TIME
                 </label>
                 <input
@@ -264,17 +264,17 @@ export default function Booking() {
                   onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
                   value={formData.arrivalTime}
                   onChange={(e) => setFormData({ ...formData, arrivalTime: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
                 />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   SEATING AREA PREFERENCE
                 </label>
                 <select
                   value={formData.seatingPreference}
                   onChange={(e) => setFormData({ ...formData, seatingPreference: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
                   <option>Open-air Garden</option>
                   <option>Main Indoor Lounge</option>
@@ -284,13 +284,13 @@ export default function Booking() {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   GUESTS
                 </label>
                 <select
                   value={formData.guests}
                   onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
                   <option>1 guest</option>
                   <option>2 guests</option>
@@ -304,7 +304,7 @@ export default function Booking() {
           {activeTab === "event" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   EVENT DATE
                 </label>
                 <input
@@ -314,17 +314,17 @@ export default function Booking() {
                   onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
                   value={formData.checkIn}
                   onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
                 />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   SPACE RENTAL SLOT
                 </label>
                 <select
                   value={formData.eventSlot}
                   onChange={(e) => setFormData({ ...formData, eventSlot: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
                   <option>Morning Block (8:00 AM – 12:00 PM)</option>
                   <option>Afternoon Block (12:00 PM – 5:00 PM)</option>
@@ -333,13 +333,13 @@ export default function Booking() {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   EVENT TYPE
                 </label>
                 <select
                   value={formData.eventType}
                   onChange={(e) => setFormData({ ...formData, eventType: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
                   <option>Birthday Party</option>
                   <option>Corporate Dinner / Mixer</option>
@@ -350,13 +350,13 @@ export default function Booking() {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
                   EXPECTED GUESTS
                 </label>
                 <select
                   value={formData.guests}
                   onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                  className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
                   <option>10–20 guests</option>
                   <option>21–50 guests</option>
@@ -369,7 +369,7 @@ export default function Booking() {
 
           {/* Contextual Special Requests */}
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-[#A3A3A3] block mb-2 font-bold">
+            <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
               SPECIAL REQUESTS (OPTIONAL)
             </label>
             <textarea
@@ -377,14 +377,14 @@ export default function Booking() {
               placeholder={getPlaceholder()}
               value={formData.specialRequests}
               onChange={(e) => setFormData({ ...formData, specialRequests: e.target.value })}
-              className="w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+              className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] placeholder-[#A7A9AD]/50 focus:border-[#D9823B] focus:outline-none"
             />
           </div>
 
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-[#D9823B] hover:bg-[#C5702A] text-[#0A0A0A] font-bold text-xs uppercase tracking-widest py-4 rounded-xl transition-all shadow-lg"
+            className="w-full bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest py-4 rounded-xl transition-all shadow-lg"
           >
             Request {activeTab === "room" ? "Room Booking" : activeTab === "table" ? "Table Reservation" : "Event Enquiry"} via WhatsApp
           </button>

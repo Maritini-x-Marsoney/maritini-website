@@ -21,7 +21,7 @@ export default function Instagram() {
   ];
 
   return (
-    <section className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
+    <section className="bg-[#24272E] py-24 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto text-left">
         <div className="flex justify-between items-end mb-10">
           <div>
@@ -52,7 +52,7 @@ export default function Instagram() {
               href="https://instagram.com/themaritinilounge"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-[#121212] border border-[#1A1A1A] rounded-3xl overflow-hidden block relative aspect-[4/5]"
+              className="group bg-[#30333B] border border-white/10 rounded-3xl overflow-hidden block relative aspect-[4/5] shadow-xl"
             >
               <Image
                 src={post.image}
@@ -60,12 +60,13 @@ export default function Instagram() {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-transparent to-transparent" />
+              {/* Gradient Overlay using Deep Canvas #1A1C22 */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1C22]/95 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
                 <p className="font-serif italic text-sm text-[#F5F5F0] leading-snug">
                   "{post.caption}"
                 </p>
-                <div className="w-8 h-8 rounded-full bg-[#D9823B] text-[#0A0A0A] flex items-center justify-center text-xs font-bold shrink-0 ml-2">
+                <div className="w-8 h-8 rounded-full bg-[#D9823B] text-[#1A1C22] flex items-center justify-center text-xs font-bold shrink-0 ml-2 shadow-md">
                   ↗
                 </div>
               </div>

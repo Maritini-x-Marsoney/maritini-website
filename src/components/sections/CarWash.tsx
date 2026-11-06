@@ -9,11 +9,11 @@ export default function CarWash() {
   ];
 
   return (
-    <section id="carwash" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
+    <section id="carwash" className="bg-[#1A1C22] py-24 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Visual Container */}
-        <div className="lg:col-span-6 relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#1A1A1A] bg-[#121212] flex items-center justify-center p-8 group">
-          {/* Background Image / Added absolute class here */}
+        <div className="lg:col-span-6 relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 bg-[#30333B] bg-gradient-to-br from-[#30333B] via-[#24272E] to-[#1A1C22] flex items-center justify-center p-8 group shadow-2xl">
+          {/* Background Image */}
           <OptimizedPicture
             avifSrc="/images/carwash/clean-car.avif"
             webpSrc="/images/carwash/clean-car.webp"
@@ -23,11 +23,11 @@ export default function CarWash() {
             className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-700"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/60 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1C22] via-[#1A1C22]/60 to-transparent pointer-events-none" />
 
           {/* Centered Decorative Icon & Badge */}
           <div className="relative z-10 text-center flex flex-col items-center justify-center">
-            <div className="w-20 h-20 rounded-full border border-[#D9823B]/40 flex items-center justify-center mb-6 bg-[#0A0A0A]/60 backdrop-blur-sm">
+            <div className="w-20 h-20 rounded-full border border-[#D9823B]/40 flex items-center justify-center mb-6 bg-[#1A1C22]/80 backdrop-blur-sm">
               <svg
                 className="w-10 h-10 text-[#D9823B]"
                 fill="none"
@@ -45,7 +45,7 @@ export default function CarWash() {
             <h3 className="font-serif italic text-3xl text-[#F5F5F0] mb-2">
               Sparkling clean.
             </h3>
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#A3A3A3] font-medium">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#A7A9AD] font-medium">
               WHILE YOU RELAX INSIDE
             </span>
           </div>
@@ -60,12 +60,12 @@ export default function CarWash() {
             Drop your keys. <br />
             <span className="italic font-normal text-[#F5F5F0]">We've got it.</span>
           </h2>
-          <p className="text-[#A3A3A3] text-sm md:text-base leading-relaxed mb-8">
-            Leave your car with us while you eat, drink, or relax in the garden. Our car wash service gives your vehicle a proper clean - inside or out - while you enjoy  garden & lounge.
+          <p className="text-[#A7A9AD] text-sm md:text-base leading-relaxed mb-8 font-light">
+            Leave your car with us while you eat, drink, or relax in the garden. Our car wash service gives your vehicle a proper clean - inside or out - while you enjoy garden & lounge.
           </p>
 
           {/* Pricing Table */}
-          <div className="divide-y divide-[#1A1A1A] border-y border-[#1A1A1A] mb-8">
+          <div className="divide-y divide-white/10 border-y border-white/10 mb-8">
             {services.map((item, idx) => (
               <div key={idx} className="py-4 flex justify-between items-center">
                 <span className="text-sm font-sans text-[#F5F5F0]">
@@ -78,7 +78,7 @@ export default function CarWash() {
             ))}
           </div>
 
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#A3A3A3] font-medium block">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-[#A7A9AD] font-medium block">
             AVAILABLE DAILY · NO APPOINTMENT NEEDED
           </span>
         </div>
