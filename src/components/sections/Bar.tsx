@@ -11,10 +11,10 @@ export default function Bar() {
   ];
 
   return (
-    <section id="bar" className="bg-[#0A0A0A] py-24 px-6 lg:px-12 border-b border-[#1A1A1A]">
+    <section id="bar" className="bg-[#24272E] py-24 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Visual Banner */}
-        <div className="lg:col-span-6 relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#1A1A1A]">
+        <div className="lg:col-span-6 relative aspect-[4/5] rounded-3xl overflow-hidden border border-white/10 shadow-xl">
           <OptimizedPicture
             avifSrc="/images/bar/bar.avif"
             webpSrc="/images/bar/bar.webp"
@@ -23,7 +23,7 @@ export default function Bar() {
             eager={false}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1C22]/90 via-transparent to-transparent pointer-events-none" />
           <p className="absolute bottom-6 left-6 font-serif italic text-lg text-[#F5F5F0]">
             "Cold drinks. Good vibes."
           </p>
@@ -38,17 +38,17 @@ export default function Bar() {
             Drinks, music, <br />
             <span className="italic font-normal text-[#F5F5F0]">and good company.</span>
           </h2>
-          <p className="text-[#A3A3A3] text-sm md:text-base leading-relaxed mb-8">
+          <p className="text-[#A7A9AD] text-sm md:text-base leading-relaxed mb-8 font-light">
             The Maritini Lounge bar is the heartbeat of the property. Come for a cold Tusker, a signature cocktail at sunset, or daily happy hour deals before 7 PM.
           </p>
 
-          <div className="divide-y divide-[#1A1A1A] border-y border-[#1A1A1A] mb-8">
+          <div className="divide-y divide-white/10 border-y border-white/10 mb-8">
             {barOfferings.map((item, idx) => (
               <div key={idx} className="py-4 flex justify-between items-center">
                 <span className="text-sm font-sans text-[#F5F5F0]">
-                  • {item.title}
+                  <span className="text-[#D9823B] mr-2">•</span>{item.title}
                 </span>
-                <span className="text-xs text-[#A3A3A3] font-serif italic">
+                <span className="text-xs text-[#A7A9AD] font-serif italic">
                   {item.detail}
                 </span>
               </div>
