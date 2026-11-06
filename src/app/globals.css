@@ -2,20 +2,47 @@
 
 @layer base {
   :root {
-    --bg-puritan: #0A0A0A;
-    --accent-copper: #D9823B;
+    /* Primary & Surface Colors */
+    --bg-canvas: #1A1C22;
+    --bg-secondary: #24272E;
+    --bg-elevated: #30333B;
+    --puritan-slate: #61656E;
+
+    /* Accent & Action Colors */
+    --accent-terracotta: #D9823B;
     --accent-hover: #C5702A;
+
+    /* Typography */
     --text-primary: #F5F5F0;
-    --text-muted: #A3A3A3;
+    --text-muted: #A7A9AD;
+
+    /* Borders & Outlines */
+    --border-subtle: rgba(255, 255, 255, 0.10);
   }
 
   body {
-    background-color: #0A0A0A;
-    color: #F5F5F0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     font-family: var(--font-sans), sans-serif;
   }
 
   .font-serif {
     font-family: var(--font-serif), serif;
   }
+}
+
+/* Optional Custom Utilities for Tailwind v4 / CSS Variables */
+@layer utilities {
+  .bg-canvas { background-color: #1A1C22; }
+  .bg-secondary { background-color: #24272E; }
+  .bg-elevated { background-color: #30333B; }
+  .bg-slate-puritan { background-color: #61656E; }
+  
+  .text-terracotta { color: #D9823B; }
+  .bg-terracotta { background-color: #D9823B; }
+  .hover\:bg-terracotta-hover:hover { background-color: #C5702A; }
+  
+  .text-primary-custom { color: #F5F5F0; }
+  .text-muted-custom { color: #A7A9AD; }
+  .border-subtle { border-color: rgba(255, 255, 255, 0.10); }
 }
