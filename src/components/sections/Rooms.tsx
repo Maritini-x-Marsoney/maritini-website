@@ -10,7 +10,7 @@ export default function Rooms() {
   const currentRoom = siteConfig.rooms[activeTab] || siteConfig.rooms[0];
 
   return (
-    <section id="rooms" className="bg-[#0C0805] py-24 px-6 lg:px-16 border-b border-[#1A1A1A] select-none">
+    <section id="rooms" className="bg-[#1A1C22] py-24 px-6 lg:px-16 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto text-left relative">
         
         {/* Header Content & Watermark Wrapper Row */}
@@ -19,11 +19,11 @@ export default function Rooms() {
             <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-3">
               Accommodation
             </span>
-            <h2 className="font-serif text-4xl md:text-6xl text-[#EBD9C3] leading-tight">
+            <h2 className="font-serif text-4xl md:text-6xl text-[#F5F5F0] leading-tight">
               Stay close. <br />
-              <span className="italic font-normal text-[#EBD9C3]">Rest easy.</span>
+              <span className="italic font-normal text-[#F5F5F0]">Rest easy.</span>
             </h2>
-            <p className="text-[#EBD9C3]/60 text-sm md:text-base mt-5 max-w-xl leading-relaxed font-light">
+            <p className="text-[#A7A9AD] text-sm md:text-base mt-5 max-w-xl leading-relaxed font-light">
               Comfortable nearby lodging is available through Maritini Residency & Lounge. Choose from three room styles, all looked after with the same warm Maritini hospitality.
             </p>
           </div>
@@ -42,7 +42,7 @@ export default function Rooms() {
         </div>
 
         {/* Room Category Tabs */}
-        <div className="flex border-b border-[#EBD9C3]/10 gap-8 mb-10 overflow-x-auto scrollbar-none">
+        <div className="flex border-b border-white/10 gap-8 mb-10 overflow-x-auto scrollbar-none">
           {siteConfig.rooms.map((room, idx) => (
             <button
               key={room.id}
@@ -50,7 +50,7 @@ export default function Rooms() {
               className={`pb-4 text-xs uppercase tracking-widest font-bold transition-all relative whitespace-nowrap ${
                 activeTab === idx
                   ? "text-[#D9823B] border-b-2 border-[#D9823B]"
-                  : "text-[#EBD9C3]/40 hover:text-[#EBD9C3]"
+                  : "text-[#A7A9AD]/70 hover:text-[#F5F5F0]"
               }`}
             >
               {room.name}
@@ -59,7 +59,7 @@ export default function Rooms() {
         </div>
 
         {/* Selected Room Showcase Card */}
-        <div className="bg-[#140F0C]/40 border border-[#EBD9C3]/10 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 shadow-xl">
+        <div className="bg-[#30333B]/80 bg-gradient-to-br from-[#30333B] via-[#24272E] to-[#1A1C22] border border-white/10 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 shadow-2xl">
           
           {/* Optimized Picture Container */}
           <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px]">
@@ -76,32 +76,32 @@ export default function Rooms() {
           {/* Details Column */}
           <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between">
             <div>
-              <h3 className="font-serif text-3xl md:text-4xl text-[#EBD9C3] mb-4">
+              <h3 className="font-serif text-3xl md:text-4xl text-[#F5F5F0] mb-4">
                 {currentRoom.name}
               </h3>
-              <p className="text-[#EBD9C3]/60 text-sm leading-relaxed mb-8 font-light">
+              <p className="text-[#A7A9AD] text-sm leading-relaxed mb-8 font-light">
                 {currentRoom.description}
               </p>
 
-              <div className="grid grid-cols-3 gap-4 border-t border-[#EBD9C3]/10 pt-6 mb-8">
+              <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 mb-8">
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#EBD9C3]/40 block mb-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
                     Capacity
                   </span>
-                  <span className="text-sm font-serif text-[#EBD9C3]">
+                  <span className="text-sm font-serif text-[#F5F5F0]">
                     {currentRoom.capacity}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#EBD9C3]/40 block mb-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
                     Style
                   </span>
-                  <span className="text-sm font-serif text-[#EBD9C3]">
+                  <span className="text-sm font-serif text-[#F5F5F0]">
                     {currentRoom.style}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#EBD9C3]/40 block mb-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
                     From
                   </span>
                   <span className="text-sm font-serif text-[#D9823B] font-bold">
@@ -114,7 +114,7 @@ export default function Rooms() {
             <div>
               <Link
                 href="#booking"
-                className="inline-block border border-[#D9823B] text-[#D9823B] hover:bg-[#D9823B] hover:text-[#0A0A0A] transition-all text-xs uppercase tracking-widest font-bold px-8 py-3.5 rounded-full"
+                className="inline-block border border-[#D9823B] text-[#D9823B] hover:bg-[#D9823B] hover:text-[#1A1C22] transition-all text-xs uppercase tracking-widest font-bold px-8 py-3.5 rounded-full"
               >
                 Book This Room
               </Link>
