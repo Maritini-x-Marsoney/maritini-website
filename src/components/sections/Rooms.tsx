@@ -7,10 +7,11 @@ import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 export default function Rooms() {
   const [activeTab, setActiveTab] = useState(0);
 
+  // Standardized asset base names (executive1, executive2, executive3)
   const roomViews = [
-    { id: "room-view-01", label: "ROOM VIEW 01", image: "/images/rooms/room-view-01.jpg" },
-    { id: "room-view-02", label: "ROOM VIEW 02", image: "/images/rooms/room-view-02.jpg" },
-    { id: "room-view-03", label: "ROOM VIEW 03", image: "/images/rooms/room-view-03.jpg" },
+    { id: "executive1", label: "ROOM VIEW 01" },
+    { id: "executive2", label: "ROOM VIEW 02" },
+    { id: "executive3", label: "ROOM VIEW 03" },
   ];
 
   const rates = [
@@ -74,13 +75,14 @@ export default function Rooms() {
         {/* Selected Room Showcase Card */}
         <div className="bg-[#30333B]/80 bg-gradient-to-br from-[#30333B] via-[#24272E] to-[#1A1C22] border border-white/10 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 shadow-2xl">
           
-          {/* Optimized Picture Container */}
+          {/* Multi-Format Optimized Picture Container */}
           <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px]">
             <OptimizedPicture
+              key={currentView.id} // Re-renders cleanly on tab change
               avifSrc={`/images/rooms/${currentView.id}.avif`}
               webpSrc={`/images/rooms/${currentView.id}.webp`}
-              fallbackSrc={currentView.image}
-              alt="Executive Room View"
+              fallbackSrc={`/images/rooms/${currentView.id}.png`}
+              alt={`Executive Room ${currentView.label}`}
               eager={false}
               className="w-full h-full object-cover"
             />
