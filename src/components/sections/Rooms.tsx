@@ -2,12 +2,25 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { siteConfig } from "@/config/siteData";
 import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function Rooms() {
   const [activeTab, setActiveTab] = useState(0);
-  const currentRoom = siteConfig.rooms[activeTab] || siteConfig.rooms[0];
+
+  const roomViews = [
+    { id: "room-view-01", label: "ROOM VIEW 01", image: "/images/rooms/room-view-01.jpg" },
+    { id: "room-view-02", label: "ROOM VIEW 02", image: "/images/rooms/room-view-02.jpg" },
+    { id: "room-view-03", label: "ROOM VIEW 03", image: "/images/rooms/room-view-03.jpg" },
+  ];
+
+  const rates = [
+    { type: "SINGLE", plan: "Bed only", price: "KSh 2,000" },
+    { type: "SINGLE", plan: "Bed & breakfast", price: "KSh 2,500" },
+    { type: "DOUBLE", plan: "Bed only", price: "KSh 2,500" },
+    { type: "DOUBLE", plan: "Bed & breakfast", price: "KSh 3,000" },
+  ];
+
+  const currentView = roomViews[activeTab] || roomViews[0];
 
   return (
     <section id="rooms" className="bg-[#1A1C22] py-24 px-6 lg:px-16 border-b border-white/10 select-none">
@@ -20,15 +33,15 @@ export default function Rooms() {
               Accommodation
             </span>
             <h2 className="font-serif text-4xl md:text-6xl text-[#F5F5F0] leading-tight">
-              Stay close. <br />
-              <span className="italic font-normal text-[#F5F5F0]">Rest easy.</span>
+              Executive comfort. <br />
+              <span className="italic font-normal text-[#F5F5F0]">Made uncomplicated.</span>
             </h2>
             <p className="text-[#A7A9AD] text-sm md:text-base mt-5 max-w-xl leading-relaxed font-light">
-              Comfortable nearby lodging is available through Maritini Residency & Lounge. Choose from three room styles, all looked after with the same warm Maritini hospitality.
+              Our executive rooms offer a calm, comfortable stay for one or two guests. Choose bed only, or wake up to breakfast—the room and warm Maritini welcome stay the same.
             </p>
           </div>
 
-          {/* Absolute Branched Emblem Watermark Image Overlay */}
+          {/* Absolute Emblem Watermark Image Overlay */}
           <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block w-[320px] h-[320px] pointer-events-none mix-blend-screen opacity-[0.22] transition-opacity duration-300">
             <OptimizedPicture
               avifSrc="/images/brand/emblem.avif"
@@ -41,11 +54,11 @@ export default function Rooms() {
           </div>
         </div>
 
-        {/* Room Category Tabs */}
+        {/* Room View Category Tabs */}
         <div className="flex border-b border-white/10 gap-8 mb-10 overflow-x-auto scrollbar-none">
-          {siteConfig.rooms.map((room, idx) => (
+          {roomViews.map((tab, idx) => (
             <button
-              key={room.id}
+              key={tab.id}
               onClick={() => setActiveTab(idx)}
               className={`pb-4 text-xs uppercase tracking-widest font-bold transition-all relative whitespace-nowrap ${
                 activeTab === idx
@@ -53,7 +66,7 @@ export default function Rooms() {
                   : "text-[#A7A9AD]/70 hover:text-[#F5F5F0]"
               }`}
             >
-              {room.name}
+              {tab.label}
             </button>
           ))}
         </div>
@@ -64,50 +77,43 @@ export default function Rooms() {
           {/* Optimized Picture Container */}
           <div className="lg:col-span-7 relative min-h-[350px] lg:min-h-[480px]">
             <OptimizedPicture
-              avifSrc={`/images/rooms/${currentRoom.id}.avif`}
-              webpSrc={`/images/rooms/${currentRoom.id}.webp`}
-              fallbackSrc={`/images/rooms/${currentRoom.id}.jpg`}
-              alt={currentRoom.name}
+              avifSrc={`/images/rooms/${currentView.id}.avif`}
+              webpSrc={`/images/rooms/${currentView.id}.webp`}
+              fallbackSrc={currentView.image}
+              alt="Executive Room View"
               eager={false}
               className="w-full h-full object-cover"
             />
           </div>
 
-          {/* Details Column */}
+          {/* Rates Column */}
           <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between">
             <div>
-              <h3 className="font-serif text-3xl md:text-4xl text-[#F5F5F0] mb-4">
-                {currentRoom.name}
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
+                NIGHTLY RATES
+              </span>
+              <h3 className="font-serif text-3xl md:text-4xl text-[#F5F5F0] mb-3">
+                Executive Room
               </h3>
-              <p className="text-[#A7A9AD] text-sm leading-relaxed mb-8 font-light">
-                {currentRoom.description}
+              <p className="text-[#A7A9AD] text-xs leading-relaxed mb-8 font-light">
+                A well-prepared private room with the essentials for a restful overnight stay in Bungoma.
               </p>
 
-              <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 mb-8">
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
-                    Capacity
-                  </span>
-                  <span className="text-sm font-serif text-[#F5F5F0]">
-                    {currentRoom.capacity}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
-                    Style
-                  </span>
-                  <span className="text-sm font-serif text-[#F5F5F0]">
-                    {currentRoom.style}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
-                    From
-                  </span>
-                  <span className="text-sm font-serif text-[#D9823B] font-bold">
-                    {currentRoom.price}
-                  </span>
-                </div>
+              {/* Nightly Rates Table */}
+              <div className="divide-y divide-white/10 border-y border-white/10 mb-8">
+                {rates.map((rate, idx) => (
+                  <div key={idx} className="py-3 flex items-center justify-between text-xs">
+                    <span className="font-bold text-[#F5F5F0] tracking-wider w-24">
+                      {rate.type}
+                    </span>
+                    <span className="text-[#A7A9AD] font-light flex-1 text-left">
+                      {rate.plan}
+                    </span>
+                    <span className="font-serif text-[#D9823B] font-bold text-sm whitespace-nowrap">
+                      {rate.price}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
