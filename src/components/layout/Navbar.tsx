@@ -38,7 +38,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[#1A1A1A] shadow-lg"
+          ? "bg-[#1A1C22]/95 backdrop-blur-md border-b border-white/10 shadow-lg"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -62,7 +62,7 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-xs uppercase tracking-widest text-[#A3A3A3] hover:text-[#F5F5F0] transition-colors font-medium"
+              className="text-xs uppercase tracking-widest text-[#A7A9AD] hover:text-[#F5F5F0] transition-colors font-medium"
             >
               {link.label}
             </Link>
@@ -73,7 +73,7 @@ export default function Navbar() {
         <div className="hidden md:block">
           <Link
             href="#booking"
-            className="bg-[#D9823B] hover:bg-[#C5702A] text-[#0A0A0A] font-bold text-xs uppercase tracking-widest px-6 py-2.5 rounded-full transition-all shadow-md inline-block"
+            className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-6 py-2.5 rounded-full transition-all shadow-md inline-block"
           >
             Book Now
           </Link>
@@ -98,7 +98,7 @@ export default function Navbar() {
 
       {/* Modern Fixed Full-Height Mobile Drawer */}
       <div
-        className={`fixed inset-x-0 top-0 bottom-0 bg-[#0A0A0A] z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
+        className={`fixed inset-x-0 top-0 bottom-0 bg-[#1A1C22] z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
           mobileMenuOpen 
             ? "opacity-100 translate-y-0 pointer-events-auto" 
             : "opacity-0 -translate-y-10 pointer-events-none"
@@ -120,7 +120,7 @@ export default function Navbar() {
           <Link
             href="#booking"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-center bg-[#D9823B] text-black font-bold text-xs uppercase tracking-widest py-4 rounded-full mt-8 shadow-lg"
+            className="block text-center bg-[#D9823B] text-[#1A1C22] font-bold text-xs uppercase tracking-widest py-4 rounded-full mt-8 shadow-lg"
           >
             Book Now
           </Link>
