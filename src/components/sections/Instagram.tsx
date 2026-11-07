@@ -35,7 +35,7 @@ export default function Instagram() {
           </div>
 
           <a
-            href="https://instagram.com/themaritinilounge"
+            href="https://www.instagram.com/maritini_lounge/"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-block text-xs uppercase tracking-widest text-[#D9823B] hover:text-[#F5F5F0] font-bold transition-colors"
@@ -49,7 +49,7 @@ export default function Instagram() {
           {posts.map((post, idx) => (
             <a
               key={idx}
-              href="https://instagram.com/themaritinilounge"
+              href="https://www.instagram.com/maritini_lounge/"
               target="_blank"
               rel="noopener noreferrer"
               className="group bg-[#30333B] border border-white/10 rounded-3xl overflow-hidden block relative aspect-[4/5] shadow-xl"

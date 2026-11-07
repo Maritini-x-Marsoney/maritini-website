@@ -18,7 +18,7 @@ export default function Garden() {
             Our spacious open-air garden and beer terrace are where Bungoma slows down. Settle into shaded seating, enjoy a meal under open skies, or simply do nothing at all.
           </p>
           <p className="text-[#A7A9AD] text-sm md:text-base leading-relaxed mb-8 font-light">
-            The garden hosts live entertainment, EPL match days, weekend nyama choma, and private celebrations—with ample on-site parking for guests.
+            The garden hosts live entertainment, EPL match days, weekend nyama choma, and private celebrations, with ample on-site parking for guests.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

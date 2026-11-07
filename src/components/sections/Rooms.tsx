@@ -16,9 +16,9 @@ export default function Rooms() {
 
   const rates = [
     { type: "SINGLE", plan: "Bed only", price: "KSh 2,000" },
-    { type: "SINGLE", plan: "Bed & breakfast", price: "KSh 2,500" },
+    { type: "SINGLE", plan: "Bed & Breakfast", price: "KSh 2,500" },
     { type: "DOUBLE", plan: "Bed only", price: "KSh 2,500" },
-    { type: "DOUBLE", plan: "Bed & breakfast", price: "KSh 3,000" },
+    { type: "DOUBLE", plan: "Bed & Breakfast", price: "KSh 3,000" },
   ];
 
   const currentView = roomViews[activeTab] || roomViews[0];
@@ -42,13 +42,13 @@ export default function Rooms() {
             </p>
           </div>
 
-          {/* Absolute Emblem Watermark Image Overlay */}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block w-[320px] h-[320px] pointer-events-none mix-blend-screen opacity-[0.22] transition-opacity duration-300">
+          {/* Absolute Emblem Image Display (Original Colors & Opacity) */}
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block w-[320px] h-[320px] pointer-events-none transition-opacity duration-300">
             <OptimizedPicture
               avifSrc="/images/brand/emblem.avif"
               webpSrc="/images/brand/emblem.webp"
               fallbackSrc="/images/brand/emblem.png"
-              alt="Maritini Emblem Watermark"
+              alt="Maritini Emblem"
               eager={true}
               className="w-full h-full object-contain"
             />
