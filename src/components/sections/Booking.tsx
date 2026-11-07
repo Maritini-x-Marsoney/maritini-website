@@ -142,7 +142,7 @@ export default function Booking() {
               <input
                 type="text"
                 required
-                placeholder="e.g. John Otieno"
+                placeholder="e.g. David Makali"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] placeholder-[#A7A9AD]/50 focus:border-[#D9823B] focus:outline-none"
@@ -167,7 +167,7 @@ export default function Booking() {
               </label>
               <input
                 type="email"
-                placeholder="john@example.com"
+                placeholder="makali@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] placeholder-[#A7A9AD]/50 focus:border-[#D9823B] focus:outline-none"
@@ -215,9 +215,9 @@ export default function Booking() {
                   onChange={(e) => setFormData({ ...formData, roomType: e.target.value })}
                   className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
-                  <option>Standard Room — KSh 3,500</option>
-                  <option>Deluxe Room — KSh 5,000</option>
-                  <option>Family Suite — KSh 8,500</option>
+                  <option>Standard Room - KSh 3,500</option>
+                  <option>Deluxe Room - KSh 5,000</option>
+                  <option>Family Suite - KSh 8,500</option>
                 </select>
               </div>
               <div>

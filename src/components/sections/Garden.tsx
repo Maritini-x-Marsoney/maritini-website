@@ -15,7 +15,7 @@ export default function Garden() {
             <span className="italic font-normal text-[#F5F5F0]">Breathe.</span>
           </h2>
           <p className="text-[#A7A9AD] text-sm md:text-base leading-relaxed mb-6 font-light">
-            Our spacious open-air garden and beer terrace are where Bungoma slows down. Settle into shaded seating, enjoy a meal under open skies, or simply do nothing at all.
+            Our spacious garden restaurant and beer terrace are where Bungoma slows down. Settle into shaded seating, enjoy a meal under open skies, or simply do nothing at all.
           </p>
           <p className="text-[#A7A9AD] text-sm md:text-base leading-relaxed mb-8 font-light">
             The garden hosts live entertainment, EPL match days, weekend nyama choma, and private celebrations, with ample on-site parking for guests.
