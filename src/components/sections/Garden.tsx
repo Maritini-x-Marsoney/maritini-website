@@ -23,10 +23,10 @@ export default function Garden() {
 
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              href="#events"
+              href="/whats-on"
               className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-7 py-3.5 rounded-full transition-all shadow-md"
             >
-              See Weekend Events
+              See What's On
             </Link>
             <Link
               href="#booking"
