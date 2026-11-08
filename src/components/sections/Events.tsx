@@ -15,7 +15,7 @@ export default function Events() {
     {
       id: "nyama-choma",
       subtitle: "EVERY FRIDAY & SATURDAY",
-      title: "Nyama Choma Weekend",
+      title: "Nyama Choma Ranch",
       description:
         "Our signature outdoor grill fires up every weekend. Fresh goat, chicken, and beef — served with kachumbari, ugali, and cold Tusker straight from the tap.",
       time: "5 PM — late",
