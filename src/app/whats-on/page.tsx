@@ -131,9 +131,9 @@ export default function WhatsOnPage() {
       <section className="relative min-h-[500px] w-full flex flex-col justify-between pt-32 pb-16 px-6 lg:px-16 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 z-0">
           <OptimizedPicture
-            avifSrc="/images/events/whats-on-bg.avif"
-            webpSrc="/images/events/whats-on-bg.webp"
-            fallbackSrc="/images/events/whats-on-bg.jpg"
+            avifSrc="/images/livemusic/bg.avif"
+            webpSrc="/images/livemusic/bgbg.webp"
+            fallbackSrc="/images/events/livemusic/bg.jpg"
             alt="What's on at Maritini"
             eager={true}
             className="w-full h-full object-cover opacity-40 brightness-90"
@@ -160,7 +160,7 @@ export default function WhatsOnPage() {
           </h1>
 
           <p className="text-[#A7A9AD] text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed font-light">
-            Live Rhumba, familiar faces, family Sundays, match days, and special guests — planned with enough room to settle in and enjoy the evening.
+            Live Rhumba, familiar faces, family Sundays, match days, and special guests; planned with enough room to settle in and enjoy the evening.
           </p>
         </div>
       </section>

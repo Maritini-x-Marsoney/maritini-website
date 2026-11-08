@@ -61,10 +61,10 @@ export default function CarWash() {
           </span>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#F5F5F0] leading-tight mb-4">
             Drop your keys. <br />
-            <span className="italic font-normal text-[#F5F5F0]">We've got it.</span>
+            <span className="italic font-normal text-[#F5F5F0]">We've got You.</span>
           </h2>
           <p className="text-[#A7A9AD] text-xs md:text-sm leading-relaxed mb-6 font-light">
-            Leave your car with us while you eat, drink, or relax in the garden. Our car wash service gives your vehicle a proper clean - inside or out - while you enjoy garden & lounge.
+            Leave your car with us while you eat, drink, or relax in the garden. Our car wash service gives your vehicle a proper clean, inside and out, while you enjoy the garden and lounge.
           </p>
 
           {/* Pricing Table */}

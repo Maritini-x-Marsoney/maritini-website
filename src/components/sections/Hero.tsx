@@ -37,7 +37,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-[#A7A9AD] text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed font-sans mb-10">
-            Authentic Kenyan food, signature cocktails, a spacious garden restaurant, live rhumba entertainment, and nearby stays - Maritini is Bungoma's place to unwind.
+            Authentic Kenyan food, signature cocktails, a spacious garden restaurant, live Rhumba entertainment, and nearby stays: Maritini is Bungoma's place to unwind.
           </p>
 
           <div className="flex flex-wrap items-center gap-6">

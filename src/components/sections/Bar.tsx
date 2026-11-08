@@ -40,7 +40,7 @@ export default function Bar() {
             <span className="italic font-normal text-[#F5F5F0]">and good company.</span>
           </h2>
           <p className="text-[#A7A9AD] text-xs md:text-sm leading-relaxed mb-6 font-light max-w-xl">
-            The Maritini Lounge bar is the heartbeat of the property. Come for a cold Tusker, a signature cocktail at sunset, or daily happy hour deals before 7 PM.
+            The Maritini Lounge bar is the heartbeat of the property. Join us for a cold Tusker, a signature cocktail at sunset, or our exclusive happy hour deals before 7 PM.
           </p>
 
           {/* 2-Column Menu Layout - Drastically halves vertical space used */}

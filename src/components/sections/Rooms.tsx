@@ -38,7 +38,7 @@ export default function Rooms() {
               <span className="italic font-normal text-[#F5F5F0]">Made uncomplicated.</span>
             </h2>
             <p className="text-[#A7A9AD] text-sm md:text-base mt-5 max-w-xl leading-relaxed font-light">
-              Our executive rooms offer a calm, comfortable stay for one or two guests. Choose bed only, or wake up to breakfast—the room and warm Maritini welcome stay the same.
+              Our executive rooms offer a calm, comfortable stay for one or two guests. Whether you choose bed only or wake up to breakfast, our exceptional rooms and warm Maritini welcome remain the same.
             </p>
           </div>
 
@@ -92,13 +92,13 @@ export default function Rooms() {
           <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between">
             <div>
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
-                NIGHTLY RATES
+                STAY RATES
               </span>
               <h3 className="font-serif text-3xl md:text-4xl text-[#F5F5F0] mb-3">
                 Executive Room
               </h3>
               <p className="text-[#A7A9AD] text-xs leading-relaxed mb-8 font-light">
-                A well-prepared private room with the essentials for a restful overnight stay in Bungoma.
+                A thoughtfully curated private room with all the essentials for a restful 24-hour stay in Bungoma.
               </p>
 
               {/* Nightly Rates Table */}

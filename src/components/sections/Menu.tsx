@@ -28,10 +28,10 @@ export default function Menu() {
             <span className="italic font-normal text-[#F5F5F0]">Stay for another.</span>
           </h2>
           <p className="text-[#A7A9AD] text-sm leading-relaxed mb-8 font-light">
-            Authentic Kenyan plates, nyama choma, kuku kienyeji, pilau, pizza, signature cocktails, and fresh pours. Our kitchen keeps things generous and full of flavour.
+            Authentic Kenyan plates, nyama choma, kuku kienyeji, pilau, pizza, and refreshing pours. Our kitchen keeps things generous and full of flavour.
           </p>
           <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9823B] font-medium block mb-8">
-            Kitchen Open Daily · 8 AM — 10 PM
+            Kitchen Open Daily · 8 AM - 10 PM
           </span>
 
           {/* Added Left Column CTA */}

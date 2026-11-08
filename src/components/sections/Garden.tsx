@@ -18,10 +18,10 @@ export default function Garden() {
             <span className="italic font-normal text-[#F5F5F0]">Breathe.</span>
           </h2>
           <p className="text-[#A7A9AD] text-xs md:text-sm leading-relaxed mb-4 font-light">
-            Our spacious garden restaurant and beer terrace are where Bungoma slows down. Settle into shaded seating, enjoy a meal under open skies, or simply do nothing at all.
+            Our spacious garden restaurant and beer terrace offer the perfect place for Bungoma to slow down. Settle into shaded seating, enjoy a meal under open skies, or simply do nothing at all.
           </p>
           <p className="text-[#A7A9AD] text-xs md:text-sm leading-relaxed mb-6 font-light">
-            The garden hosts live rhumba entertainment, EPL match days, weekend nyama choma, and private celebrations, with ample on-site parking for guests.
+            The garden hosts live Rhumba entertainment, EPL match days, weekend nyama choma, and private celebrations. Ample on-site parking is available for all guests.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

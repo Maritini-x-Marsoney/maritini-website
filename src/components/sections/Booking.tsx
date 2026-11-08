@@ -276,7 +276,7 @@ export default function Booking() {
                   onChange={(e) => setFormData({ ...formData, seatingPreference: e.target.value })}
                   className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
                 >
-                  <option>Open-air Garden</option>
+                  <option>Garden Restaurant</option>
                   <option>Main Indoor Lounge</option>
                   <option>The Bar Area</option>
                   <option>VIP / Private Terrace</option>
