@@ -49,9 +49,6 @@ export default function HighlightsRibbon() {
                 {item.desc}
               </p>
             </div>
-
-            {/* Subtle top-right accent dot as seen in original design screenshots */}
-            <div className="absolute top-3 right-5 w-1.5 h-1.5 rounded-full bg-[#D9823B]/60 group-hover:bg-[#D9823B]" />
           </div>
         ))}
       </div>

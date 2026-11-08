@@ -53,12 +53,14 @@ export const siteConfig = {
       { name: "Beef Mishkaki", description: "Spiced beef skewers, pili pili & fries", price: "KSh 750" },
     ],
     favourites: [
-      { name: "Kuku Kienyeji Stew", description: "Traditional indigenous chicken served with ugali", price: "KSh 1,100" },
-      { name: "Tilapia Wet / Dry Fry", description: "Fresh Victoria fish, traditional greens & ugali", price: "KSh 1,000" },
+      { name: "Kuku Kienyeji", description: "Served with either ugali, chapati, potato wedges, fries or rice", price: "KSh 400" },
+      { name: "Pork Medium", description: "Served with either ugali, chapati, potato wedges, fries or rice", price: "KSh 700" },
+      { name: "Mbuzi", description: "Served with either ugali, chapati, potato wedges, fries or rice", price: "KSh 450"},
     ],
     drinks: [
       { name: "Tusker Lager (Cold)", description: "500ml local favorite", price: "KSh 300" },
-      { name: "Maritini Sunset Cocktail", description: "Signature gin, passionfruit & mint splash", price: "KSh 650" },
+      { name: "Maritini Special Cocktail", description: "Fermented makali, pineapple & mint splash", price: "KSh 300" },
+      { name: "Long Island", description: "Tequilla, vodka, gin, run, whisky", price: "KSh 500" },
     ],
   },
 

@@ -69,7 +69,7 @@ export default function WhatsOnPage() {
       description:
         "A relaxed family brunch with generous plates, garden seating, and selected family fun days throughout the season.",
       when: "Every Sunday",
-      time: "9 AM — 2 PM",
+      time: "9 AM - 2 PM",
       image: "brunch",
     },
     {
@@ -78,8 +78,8 @@ export default function WhatsOnPage() {
       category: "WEEKLY SESSIONS",
       title: "Open Mic Sessions",
       description:
-        "Local voices, familiar faces, and an easy midweek atmosphere in the open-air garden.",
-      when: "Monday — Thursday",
+        "Your voices, beautiful faces, and an easy midweek atmosphere in the garden restaurant with signature cocktails.",
+      when: "Wednesdays",
       time: "Evenings",
       image: "open-mic",
     },
@@ -100,7 +100,7 @@ export default function WhatsOnPage() {
       category: "FAMILY & SUNDAY",
       title: "Family Fun Days",
       description:
-        "Garden activities, family platters, and inflatable pools on specially announced family days.",
+        "Garden activities, family platters, and inflatable pools on Sundays.",
       when: "Selected Sundays",
       time: "Daytime",
       image: "family-fun",
