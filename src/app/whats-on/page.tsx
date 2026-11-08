@@ -9,15 +9,15 @@ import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 export default function WhatsOnPage() {
   const [activeFilter, setActiveFilter] = useState("ALL");
 
-  // Section 1: Curated Spotlight Pillars (Layout 1)
+  // Section 1: Curated Spotlight Pillars
   const spotlightHappenings = [
     {
       id: "brunch",
       subtitle: "EVERY SATURDAY & SUNDAY",
       title: "Family Brunch",
       description:
-        "A relaxed spread of Kenyan and continental favourites — mandazi, eggs your way, fresh juice, pilau, and more. Kids eat free under 5.",
-      time: "9 AM — 2 PM",
+        "A relaxed spread of Kenyan and continental favourites - mbuzi, eggs your way, fresh juice, pilau, and more. Kids eat free under 5.",
+      time: "9 AM - 2 PM",
       action: "RESERVE A TABLE →",
     },
     {
@@ -26,7 +26,7 @@ export default function WhatsOnPage() {
       title: "Nyama Choma Ranch",
       description:
         "Our signature outdoor grill fires up every weekend. Fresh goat, chicken, and beef — served with kachumbari, ugali, and cold Tusker straight from the tap.",
-      time: "5 PM — late",
+      time: "5 PM - late",
       action: "JOIN THE GRILL →",
     },
     {
@@ -34,13 +34,13 @@ export default function WhatsOnPage() {
       subtitle: "PRIVATE BOOKINGS WELCOME",
       title: "Special Occasions",
       description:
-        "Birthday parties, private dinners, corporate evenings — our garden and bar can be reserved for your exclusive event. Talk to us and we will make it happen.",
+        "Birthday parties, private dinners, corporate evenings; our garden and bar can be reserved for your exclusive event. Talk to us and we will make it happen.",
       time: "By arrangement",
       action: "ENQUIRE NOW →",
     },
   ];
 
-  // Section 3: Filterable Categories & Events (Layout 3)
+  // Section 3: Filterable Categories & Events
   const categories = [
     { id: "ALL", label: "ALL" },
     { id: "LIVE RHUMBA", label: "LIVE RHUMBA" },
@@ -127,8 +127,9 @@ export default function WhatsOnPage() {
     <div className="min-h-screen bg-[#1A1C22] text-[#F5F5F0]">
       <Navbar />
 
-      {/* Hero Banner */}
-      <section className="relative min-h-[500px] w-full flex flex-col justify-between pt-32 pb-16 px-6 lg:px-16 overflow-hidden border-b border-white/10">
+      {/* Hero Banner: Full viewport height, reduced dark hue & no harsh border line */}
+      <section className="relative min-h-[90vh] lg:min-h-screen w-full flex flex-col justify-center pt-28 pb-16 px-6 lg:px-16 overflow-hidden">
+        {/* Background Visual */}
         <div className="absolute inset-0 z-0">
           <OptimizedPicture
             avifSrc="/images/livemusic/bg.avif"
@@ -136,16 +137,18 @@ export default function WhatsOnPage() {
             fallbackSrc="/images/events/livemusic/bg.jpg"
             alt="What's on at Maritini"
             eager={true}
-            className="w-full h-full object-cover opacity-40 brightness-90"
+            className="w-full h-full object-cover opacity-75 brightness-95 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1C22] via-[#1A1C22]/70 to-[#1A1C22]/40 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1A1C22] via-[#1A1C22]/60 to-transparent z-10" />
+          {/* Natural Vignette for Contrast */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1A1C22] via-[#1A1C22]/70 to-transparent z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1C22]/40 via-transparent to-[#1A1C22] z-10" />
         </div>
 
+        {/* Hero Content */}
         <div className="relative z-20 max-w-7xl mx-auto w-full text-left">
           <Link
             href="/"
-            className="text-[11px] uppercase tracking-[0.25em] text-[#A7A9AD] hover:text-[#D9823B] transition-colors font-medium inline-block mb-6"
+            className="text-[11px] uppercase tracking-[0.25em] text-[#A7A9AD] hover:text-[#D9823B] transition-colors font-medium inline-block mb-8"
           >
             ← BACK TO THE LOUNGE
           </Link>
@@ -165,29 +168,29 @@ export default function WhatsOnPage() {
         </div>
       </section>
 
-      {/* SECTION 1: The Curated Spotlight (Arched Window Grid) */}
-      <section className="py-24 px-6 lg:px-16 max-w-7xl mx-auto text-left select-none">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+      {/* SECTION 1: The Curated Spotlight (Fits comfortably on a single screen view) */}
+      <section className="py-12 lg:py-16 px-6 lg:px-16 max-w-7xl mx-auto text-left select-none border-t border-white/10">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
             WEEKEND SPOTLIGHT
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F5F5F0] leading-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F5F5F0] leading-tight">
             Weekend happenings <br />
             <span className="italic font-normal text-[#F5F5F0]">you won't want to miss.</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {spotlightHappenings.map((event, index) => {
             const isMiddle = index === 1;
 
             return (
-              <div key={event.id} className="flex flex-col text-left">
-                {/* Alternating Arched Top & Bottom Borders */}
+              <div key={event.id} className="flex flex-col text-left bg-[#24272E]/50 border border-white/10 p-5 rounded-2xl">
+                {/* Compact Arched Image Banner */}
                 <div
                   className={`
-                    relative aspect-[4/5] w-full overflow-hidden mb-6 border border-white/10 shadow-lg bg-[#24272E]
-                    ${isMiddle ? "rounded-b-[100px] rounded-t-2xl" : "rounded-t-[100px] rounded-b-2xl"}
+                    relative aspect-[16/10] w-full overflow-hidden mb-4 border border-white/10 shadow-md bg-[#24272E]
+                    ${isMiddle ? "rounded-b-[40px] rounded-t-xl" : "rounded-t-[40px] rounded-b-xl"}
                   `}
                 >
                   <OptimizedPicture
@@ -200,18 +203,18 @@ export default function WhatsOnPage() {
                   />
                 </div>
 
-                <span className="text-[9px] uppercase tracking-[0.2em] text-[#D9823B] font-semibold mb-2 block">
+                <span className="text-[9px] uppercase tracking-[0.2em] text-[#D9823B] font-semibold mb-1 block">
                   {event.subtitle}
                 </span>
-                <h3 className="font-serif text-2xl text-[#F5F5F0] font-medium mb-3">
+                <h3 className="font-serif text-xl text-[#F5F5F0] font-medium mb-2">
                   {event.title}
                 </h3>
 
-                <p className="text-xs text-[#A7A9AD] leading-relaxed mb-6 font-sans font-light min-h-[60px]">
+                <p className="text-xs text-[#A7A9AD] leading-relaxed mb-4 font-sans font-light">
                   {event.description}
                 </p>
 
-                <div className="border-t border-white/10 pt-4 mt-auto flex items-center justify-between">
+                <div className="border-t border-white/10 pt-3 mt-auto flex items-center justify-between">
                   <span className="text-[10px] uppercase tracking-wider text-[#A7A9AD]">
                     {event.time}
                   </span>
@@ -228,8 +231,8 @@ export default function WhatsOnPage() {
         </div>
       </section>
 
-      {/* SECTION 2: The Live Signature Banner */}
-      <section className="bg-[#24272E] py-20 px-6 lg:px-16 border-y border-white/10">
+      {/* SECTION 2: Live Signature Banner */}
+      <section className="bg-[#24272E] py-16 px-6 lg:px-16 border-y border-white/10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
           <div className="lg:col-span-7">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-3">
@@ -263,8 +266,8 @@ export default function WhatsOnPage() {
         </div>
       </section>
 
-      {/* SECTION 3: The Filterable Programme */}
-      <section className="py-24 px-6 lg:px-16 max-w-7xl mx-auto text-left">
+      {/* SECTION 3: Filterable Programme Catalog */}
+      <section className="py-20 px-6 lg:px-16 max-w-7xl mx-auto text-left">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
@@ -298,7 +301,7 @@ export default function WhatsOnPage() {
           ))}
         </div>
 
-        {/* Filtered Grid */}
+        {/* Event Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredEvents.map((item) => (
             <div

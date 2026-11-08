@@ -7,10 +7,10 @@ export const siteConfig = {
   
   // Navigation Links
   navLinks: [
-    { label: "Rooms", href: "#rooms" },
-    { label: "The Bar", href: "#bar" },
-    { label: "Menu", href: "#menu" },
-    { label: "Garden", href: "#garden" },
+    { label: "Rooms", href: "/#rooms" },
+    { label: "The Bar", href: "/#bar" },
+    { label: "Menu", href: "/#menu" },
+    { label: "Garden", href: "/#garden" },
     { label: "What's On", href: "/whats-on"},
   ],
 
