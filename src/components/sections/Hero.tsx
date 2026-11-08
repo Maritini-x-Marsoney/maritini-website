@@ -48,10 +48,10 @@ export default function Hero() {
               Reserve a Room
             </Link>
             <Link
-              href="#events"
+              href="/whats-on"
               className="text-[#A7A9AD] hover:text-[#F5F5F0] font-medium text-xs uppercase tracking-widest transition-colors flex items-center gap-2 group"
             >
-              See Weekend Events <span className="group-hover:translate-x-1 transition-transform">→</span>
+              See What's On <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
           </div>
         </div>
