@@ -11,8 +11,6 @@ export const siteConfig = {
     { label: "The Bar", href: "#bar" },
     { label: "Menu", href: "#menu" },
     { label: "Garden", href: "#garden" },
-    { label: "Live Music", href: "#events" },
-    { label: "Events", href: "#events" },
     { label: "What's On", href: "/whats-on"},
   ],
 

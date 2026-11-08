@@ -9,10 +9,13 @@ export default function CarWash() {
   ];
 
   return (
-    <section id="carwash" className="bg-[#1A1C22] py-24 px-6 lg:px-12 border-b border-white/10 select-none">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Visual Container */}
-        <div className="lg:col-span-6 relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 bg-[#30333B] bg-gradient-to-br from-[#30333B] via-[#24272E] to-[#1A1C22] flex items-center justify-center p-8 group shadow-2xl">
+    <section 
+      id="carwash" 
+      className="bg-[#1A1C22] lg:h-[75vh] min-h-[600px] flex items-center py-16 lg:py-0 px-6 lg:px-12 border-b border-white/10 select-none overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+        {/* Left Visual Container: Controlled heights inside the grid column */}
+        <div className="lg:col-span-6 w-full h-[40vh] lg:h-[55vh] relative rounded-3xl overflow-hidden border border-white/10 bg-[#30333B] bg-gradient-to-br from-[#30333B] via-[#24272E] to-[#1A1C22] flex items-center justify-center p-8 group shadow-2xl">
           {/* Background Image */}
           <OptimizedPicture
             avifSrc="/images/carwash/clean-car.avif"
@@ -52,26 +55,26 @@ export default function CarWash() {
         </div>
 
         {/* Right Details Column */}
-        <div className="lg:col-span-6 text-left">
+        <div className="lg:col-span-6 text-left flex flex-col justify-center">
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
             CAR WASH
           </span>
-          <h2 className="font-serif text-4xl md:text-6xl text-[#F5F5F0] leading-tight mb-4">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#F5F5F0] leading-tight mb-4">
             Drop your keys. <br />
             <span className="italic font-normal text-[#F5F5F0]">We've got it.</span>
           </h2>
-          <p className="text-[#A7A9AD] text-sm md:text-base leading-relaxed mb-8 font-light">
+          <p className="text-[#A7A9AD] text-xs md:text-sm leading-relaxed mb-6 font-light">
             Leave your car with us while you eat, drink, or relax in the garden. Our car wash service gives your vehicle a proper clean - inside or out - while you enjoy garden & lounge.
           </p>
 
           {/* Pricing Table */}
-          <div className="divide-y divide-white/10 border-y border-white/10 mb-8">
+          <div className="divide-y divide-white/10 border-y border-white/10 mb-6">
             {services.map((item, idx) => (
-              <div key={idx} className="py-4 flex justify-between items-center">
-                <span className="text-sm font-sans text-[#F5F5F0]">
+              <div key={idx} className="py-3 flex justify-between items-center">
+                <span className="text-xs md:text-sm font-sans text-[#F5F5F0]">
                   {item.title}
                 </span>
-                <span className="text-sm font-serif text-[#D9823B] font-semibold">
+                <span className="text-xs md:text-sm font-serif text-[#D9823B] font-semibold">
                   {item.price}
                 </span>
               </div>
