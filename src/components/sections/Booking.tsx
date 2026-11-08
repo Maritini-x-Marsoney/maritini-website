@@ -14,9 +14,9 @@ export default function Booking() {
     arrivalTime: "12:30",
     eventSlot: "Afternoon Block (12:00 PM – 5:00 PM)",
     eventType: "Birthday Party",
-    seatingPreference: "Open-air Garden",
+    seatingPreference: "Garden restaurant",
     guests: "2 guests",
-    roomType: "Standard Room — KSh 3,500",
+    roomType: "Standard Room - KSh 3,500",
     specialRequests: "",
   });
 
