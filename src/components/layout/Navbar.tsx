@@ -44,15 +44,15 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between relative z-50">
         
-        {/* Brand Logo Image */}
+        {/* Brand Logo Container — Bumped up to h-14 (and h-16 on desktop views) to fully maximize the h-20 navbar height */}
         <Link href="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
           <Image
             src="/images/Maritini logo.png"
             alt="Maritini Lounge & Garden Logo"
-            width={180}
-            height={50}
+            width={240} // Increased base bounds to avoid layout compression
+            height={66}
             priority={true}
-            className="h-10 w-auto object-contain"
+            className="h-14 lg:h-16 w-auto object-contain transition-transform"
           />
         </Link>
 
