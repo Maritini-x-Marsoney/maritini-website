@@ -30,9 +30,9 @@ export default function Hero() {
           </span>
 
           <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[105px] text-[#F5F5F0] leading-[0.98] tracking-tight mb-8 drop-shadow-md">
-            The Sound of <br className="hidden sm:inline" />
+            Home of <br className="hidden sm:inline" />
             <span className="italic font-normal text-[#F5F5F0]">
-              Modern Rhumba.
+              Rhumba.
             </span>
           </h1>
 

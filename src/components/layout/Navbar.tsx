@@ -69,14 +69,14 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* CTA Button */}
+        {/* CTA Button — Updated to an anchor tag with absolute root hash */}
         <div className="hidden md:block">
-          <Link
-            href="#booking"
+          <a
+            href="/#booking"
             className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-6 py-2.5 rounded-full transition-all shadow-md inline-block"
           >
             Book Now
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -117,13 +117,14 @@ export default function Navbar() {
             </Link>
           ))}
           
-          <Link
-            href="#booking"
+          {/* Mobile CTA Button — Updated to an anchor tag with absolute root hash */}
+          <a
+            href="/#booking"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-center bg-[#D9823B] text-[#1A1C22] font-bold text-xs uppercase tracking-widest py-4 rounded-full mt-8 shadow-lg"
           >
             Book Now
-          </Link>
+          </a>
         </div>
       </div>
     </header>
