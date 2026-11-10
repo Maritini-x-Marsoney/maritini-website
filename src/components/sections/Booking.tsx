@@ -4,7 +4,7 @@ import { useState } from "react";
 import { siteConfig } from "@/config/siteData";
 
 export default function Booking() {
-  const [activeTab, setActiveTab] = useState<"room" | "table" | "event">("room");
+  const [activeTab, setActiveTab] = useState<"table" | "room" | "event">("table");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -24,10 +24,10 @@ export default function Booking() {
 
   const getPlaceholder = () => {
     switch (activeTab) {
-      case "room":
-        return "Late check-in, twin bed preferences, extra towels, airport pickup...";
       case "table":
         return "Dietary requirements, birthday arrangements, high-chairs...";
+      case "room":
+        return "Late check-in, twin bed preferences, extra towels, airport pickup...";
       case "event":
         return "Catering setups, PA system/DJ parameters, custom decorations...";
       default:
@@ -39,10 +39,10 @@ export default function Booking() {
     e.preventDefault();
 
     const typeLabel =
-      activeTab === "room"
-        ? "🏨 ROOM BOOKING"
-        : activeTab === "table"
+      activeTab === "table"
         ? "🍽️ TABLE / BRUNCH RESERVATION"
+        : activeTab === "room"
+        ? "🏨 ROOM BOOKING"
         : "🎉 PRIVATE EVENT ENQUIRY";
 
     let messageDetails = `👤 *FULL NAME:* ${formData.name}%0A📞 *PHONE NUMBER:* ${formData.phone}`;
@@ -51,15 +51,15 @@ export default function Booking() {
       messageDetails += `%0A✉️ *EMAIL:* ${formData.email}`;
     }
 
-    if (activeTab === "room") {
+    if (activeTab === "table") {
+      messageDetails += `%0A📅 *RESERVATION DATE:* ${formData.checkIn}`;
+      messageDetails += `%0A⏰ *ARRIVALS TIME:* ${formData.arrivalTime}`;
+      messageDetails += `%0A🪑 *SEATING PREFERENCE:* ${formData.seatingPreference}`;
+      messageDetails += `%0A👥 *GUESTS:* ${formData.guests}`;
+    } else if (activeTab === "room") {
       messageDetails += `%0A📅 *CHECK-IN DATE:* ${formData.checkIn}`;
       messageDetails += `%0A🏁 *CHECK-OUT DATE:* ${formData.checkOut || "N/A"}`;
       messageDetails += `%0A🛏️ *ROOM TYPE:* ${formData.roomType}`;
-      messageDetails += `%0A👥 *GUESTS:* ${formData.guests}`;
-    } else if (activeTab === "table") {
-      messageDetails += `%0A📅 *RESERVATION DATE:* ${formData.checkIn}`;
-      messageDetails += `%0A⏰ *ARRIVAL TIME:* ${formData.arrivalTime}`;
-      messageDetails += `%0A🪑 *SEATING PREFERENCE:* ${formData.seatingPreference}`;
       messageDetails += `%0A👥 *GUESTS:* ${formData.guests}`;
     } else {
       messageDetails += `%0A📅 *EVENT DATE:* ${formData.checkIn}`;
@@ -90,7 +90,7 @@ export default function Booking() {
             Book ahead online.
           </h2>
           <p className="text-xs sm:text-sm text-[#A7A9AD] font-light">
-            Reserve a room, a table, or an event, then we'll confirm by phone or WhatsApp.
+            Reserve a table, a room, or an event, then we'll confirm by phone or WhatsApp.
           </p>
           <a
             href={`https://wa.me/${siteConfig.whatsapp.replace(/\+/g, "")}`}
@@ -105,20 +105,20 @@ export default function Booking() {
         {/* Tab Selector */}
         <div className="flex border-b border-white/10 mb-8">
           <button
-            onClick={() => setActiveTab("room")}
-            className={`pb-3 pr-8 text-xs uppercase tracking-widest font-bold transition-colors ${
-              activeTab === "room" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A7A9AD] hover:text-[#F5F5F0]"
-            }`}
-          >
-            Room Booking
-          </button>
-          <button
             onClick={() => setActiveTab("table")}
-            className={`pb-3 px-8 text-xs uppercase tracking-widest font-bold transition-colors ${
+            className={`pb-3 pr-8 text-xs uppercase tracking-widest font-bold transition-colors ${
               activeTab === "table" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A7A9AD] hover:text-[#F5F5F0]"
             }`}
           >
             Table / Brunch
+          </button>
+          <button
+            onClick={() => setActiveTab("room")}
+            className={`pb-3 px-8 text-xs uppercase tracking-widest font-bold transition-colors ${
+              activeTab === "room" ? "text-[#D9823B] border-b-2 border-[#D9823B]" : "text-[#A7A9AD] hover:text-[#F5F5F0]"
+            }`}
+          >
+            Room Booking
           </button>
           <button
             onClick={() => setActiveTab("event")}
@@ -175,69 +175,7 @@ export default function Booking() {
             </div>
           </div>
 
-          {/* Combined Grid: Dynamic 2-Column Pairing based on Active Tab */}
-          {activeTab === "room" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
-                  CHECK-IN DATE
-                </label>
-                <input
-                  type="date"
-                  required
-                  min={todayDate}
-                  onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
-                  value={formData.checkIn}
-                  onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })}
-                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
-                />
-              </div>
-              <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
-                  CHECK-OUT DATE
-                </label>
-                <input
-                  type="date"
-                  required
-                  min={formData.checkIn || todayDate}
-                  onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
-                  value={formData.checkOut}
-                  onChange={(e) => setFormData({ ...formData, checkOut: e.target.value })}
-                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
-                />
-              </div>
-              <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
-                  ROOM TYPE
-                </label>
-                <select
-                  value={formData.roomType}
-                  onChange={(e) => setFormData({ ...formData, roomType: e.target.value })}
-                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
-                >
-                  <option>Standard Room - KSh 3,500</option>
-                  <option>Deluxe Room - KSh 5,000</option>
-                  <option>Family Suite - KSh 8,500</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
-                  GUESTS
-                </label>
-                <select
-                  value={formData.guests}
-                  onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
-                >
-                  <option>1 guest</option>
-                  <option>2 guests</option>
-                  <option>3–5 guests</option>
-                  <option>6+ guests</option>
-                </select>
-              </div>
-            </div>
-          )}
-
+          {/* Dynamic 2-Column Pairing based on Active Tab */}
           {activeTab === "table" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
@@ -281,6 +219,67 @@ export default function Booking() {
                   <option>The Bar Area</option>
                   <option>VIP / Private Terrace</option>
                   <option>No Preference / First Available</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
+                  GUESTS
+                </label>
+                <select
+                  value={formData.guests}
+                  onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                >
+                  <option>1 guest</option>
+                  <option>2 guests</option>
+                  <option>3–5 guests</option>
+                  <option>6+ guests</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "room" && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
+                  CHECK-IN DATE
+                </label>
+                <input
+                  type="date"
+                  required
+                  min={todayDate}
+                  onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
+                  value={formData.checkIn}
+                  onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })}
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
+                  CHECK-OUT DATE
+                </label>
+                <input
+                  type="date"
+                  required
+                  min={formData.checkIn || todayDate}
+                  onClick={(e) => (e.target as HTMLInputElement).showPicker?.()}
+                  value={formData.checkOut}
+                  onChange={(e) => setFormData({ ...formData, checkOut: e.target.value })}
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none cursor-pointer [color-scheme:dark]"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] uppercase tracking-wider text-[#A7A9AD] block mb-2 font-bold">
+                  ROOM TYPE
+                </label>
+                <select
+                  value={formData.roomType}
+                  onChange={(e) => setFormData({ ...formData, roomType: e.target.value })}
+                  className="w-full bg-[#1A1C22] border border-white/10 rounded-lg px-4 py-3 text-xs text-[#F5F5F0] focus:border-[#D9823B] focus:outline-none"
+                >
+                  <option>Standard Room Double</option>
+                  <option>Standard Room Single</option>
                 </select>
               </div>
               <div>
