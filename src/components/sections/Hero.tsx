@@ -30,22 +30,22 @@ export default function Hero() {
           </span>
 
           <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[105px] text-[#F5F5F0] leading-[0.98] tracking-tight mb-8 drop-shadow-md">
-            Something <br className="hidden sm:inline" />
+            The Sound of <br className="hidden sm:inline" />
             <span className="italic font-normal text-[#F5F5F0]">
-              different.
+              Modern Rhumba.
             </span>
           </h1>
 
           <p className="text-[#A7A9AD] text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed font-sans mb-10">
-            Authentic Kenyan food, signature cocktails, a spacious garden restaurant, live Rhumba entertainment, and nearby stays: Maritini is Bungoma's place to unwind.
+            Step into Bungoma's premier lounge for the finer tempos of life, where smooth live Rhumba and relaxed conversation flow as freely as the soft drinks.
           </p>
 
           <div className="flex flex-wrap items-center gap-6">
             <Link
-              href="#rooms"
+              href="#booking"
               className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all shadow-lg"
             >
-              Reserve a Room
+              Book a table
             </Link>
             <Link
               href="/whats-on"
