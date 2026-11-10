@@ -56,12 +56,13 @@ export default function Rooms() {
         </div>
 
         {/* Room View Category Tabs */}
-        <div className="flex border-b border-white/10 gap-8 mb-10 overflow-x-auto scrollbar-none">
+        <div className="flex border-b border-white/10 gap-8 mb-10 overflow-x-auto scrollbar-none relative z-10 touch-manipulation">
           {roomViews.map((tab, idx) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(idx)}
-              className={`pb-4 text-xs uppercase tracking-widest font-bold transition-all relative whitespace-nowrap ${
+              onTouchStart={() => setActiveTab(idx)}
+              className={`pb-4 text-xs uppercase tracking-widest font-bold transition-all relative whitespace-nowrap cursor-pointer min-h-[44px] ${
                 activeTab === idx
                   ? "text-[#D9823B] border-b-2 border-[#D9823B]"
                   : "text-[#A7A9AD]/70 hover:text-[#F5F5F0]"

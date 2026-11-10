@@ -35,75 +35,80 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || mobileMenuOpen
-          ? "bg-[#1A1C22]/95 backdrop-blur-md border-b border-white/10 shadow-lg"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between relative z-50">
-        
-        {/* Brand Logo Container — Bumped up to h-14 (and h-16 on desktop views) to fully maximize the h-20 navbar height */}
-        <Link href="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
-          <Image
-            src="/images/Maritini logo.png"
-            alt="Maritini Lounge & Garden Logo"
-            width={240} // Increased base bounds to avoid layout compression
-            height={66}
-            priority={true}
-            className="h-14 lg:h-16 w-auto object-contain transition-transform"
-          />
-        </Link>
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled || mobileMenuOpen
+            ? "bg-[#1A1C22]/95 backdrop-blur-md border-b border-white/10 shadow-lg"
+            : "bg-transparent border-b border-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between relative z-50">
+          
+          {/* Brand Logo Container */}
+          <Link href="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
+            <Image
+              src="/images/Maritini logo.png"
+              alt="Maritini Lounge & Garden Logo"
+              width={240}
+              height={66}
+              priority={true}
+              className="h-14 lg:h-16 w-auto object-contain transition-transform"
+            />
+          </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-8">
-          {siteConfig.navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-xs uppercase tracking-widest text-[#A7A9AD] hover:text-[#F5F5F0] transition-colors font-medium"
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center space-x-8">
+            {siteConfig.navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-xs uppercase tracking-widest text-[#A7A9AD] hover:text-[#F5F5F0] transition-colors font-medium"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* CTA Button */}
+          <div className="hidden lg:block">
+            <a
+              href="/#booking"
+              className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-6 py-2.5 rounded-full transition-all shadow-md inline-block"
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+              Book Now
+            </a>
+          </div>
 
-        {/* CTA Button — Updated to an anchor tag with absolute root hash */}
-        <div className="hidden md:block">
-          <a
-            href="/#booking"
-            className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-6 py-2.5 rounded-full transition-all shadow-md inline-block"
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onTouchStart={(e) => {
+              e.preventDefault();
+              setMobileMenuOpen(!mobileMenuOpen);
+            }}
+            className="lg:hidden text-[#F5F5F0] p-4 -mr-2 focus:outline-none relative z-50 cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+            aria-label="Toggle menu"
+            type="button"
           >
-            Book Now
-          </a>
+            <svg className="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {mobileMenuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
         </div>
-
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-[#F5F5F0] p-2 focus:outline-none relative z-50 cursor-pointer"
-          aria-label="Toggle menu"
-          type="button"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {mobileMenuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
-      </div>
+      </header>
 
       {/* Modern Fixed Full-Height Mobile Drawer */}
       <div
-        className={`fixed inset-x-0 top-0 bottom-0 bg-[#1A1C22] z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 bg-[#1A1C22] z-40 flex flex-col justify-center px-8 transition-all duration-300 ease-in-out lg:hidden ${
           mobileMenuOpen 
-            ? "opacity-100 translate-y-0 pointer-events-auto" 
-            : "opacity-0 -translate-y-10 pointer-events-none"
+            ? "opacity-100 translate-y-0 visible pointer-events-auto block" 
+            : "opacity-0 -translate-y-10 invisible pointer-events-none hidden"
         }`}
-        style={{ height: "100vh" }}
       >
         <div className="flex flex-col space-y-6 text-center w-full max-w-xs mx-auto">
           {siteConfig.navLinks.map((link) => (
@@ -117,7 +122,7 @@ export default function Navbar() {
             </Link>
           ))}
           
-          {/* Mobile CTA Button — Updated to an anchor tag with absolute root hash */}
+          {/* Mobile CTA Button */}
           <a
             href="/#booking"
             onClick={() => setMobileMenuOpen(false)}
@@ -127,6 +132,6 @@ export default function Navbar() {
           </a>
         </div>
       </div>
-    </header>
+    </>
   );
 }

@@ -43,9 +43,9 @@ export default function Garden() {
         {/* Right Column: Bounded Height Image Box instead of aspect ratio container */}
         <div className="lg:col-span-6 w-full h-[40vh] lg:h-[55vh] relative rounded-3xl overflow-hidden border border-white/10 shadow-xl">
           <OptimizedPicture
-            avifSrc="/images/hero/The Maritini.avif"
-            webpSrc="/images/hero/The Maritini.webp"
-            fallbackSrc="/images/hero/The Maritini.png"
+            avifSrc="/images/garden/The Maritini.avif"
+            webpSrc="/images/garden/The Maritini.webp"
+            fallbackSrc="/images/garden/The Maritini.png"
             alt="Spacious open-air garden at Maritini Lounge"
             eager={false}
             className="w-full h-full object-cover"
