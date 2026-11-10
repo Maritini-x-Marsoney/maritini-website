@@ -386,7 +386,7 @@ export default function Booking() {
             type="submit"
             className="w-full bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest py-4 rounded-xl transition-all shadow-lg"
           >
-            Request {activeTab === "room" ? "Room Booking" : activeTab === "table" ? "Table Reservation" : "Event Enquiry"} via WhatsApp
+            Reserve via WhatsApp
           </button>
         </form>
       </div>
