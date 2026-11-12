@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { siteConfig } from "@/config/siteData";
+import Link from "next/link";
 
 export default function Booking() {
   const [activeTab, setActiveTab] = useState<"table" | "room" | "event">("table");
@@ -387,6 +388,13 @@ export default function Booking() {
           >
             Reserve via WhatsApp
           </button>
+
+          <p className="text-[11px] text-[#A3A3A3] text-center leading-relaxed">
+            By submitting this request, you agree to our{" "}
+            <Link href="/privacy-policy" className="text-[#D9823B] hover:underline">
+              Privacy Policy
+            </Link>
+          </p>
         </form>
       </div>
     </section>

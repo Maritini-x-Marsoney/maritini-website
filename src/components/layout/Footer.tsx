@@ -127,11 +127,16 @@ export default function Footer() {
         </div>
 
         {/* Copyright Bar */}
-        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-[10px] text-[#A7A9AD]">
+        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center text-[10px] text-[#A7A9AD] gap-4">
           <p>© 2026 The Maritini Lounge · Bungoma, Kenya</p>
-          <Link href="/#booking" className="text-[#D9823B] hover:underline uppercase tracking-widest font-bold mt-2 sm:mt-0">
-            Book Now →
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy-policy" className="hover:text-[#F5F5F0] uppercase tracking-widest transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/#booking" className="text-[#D9823B] hover:underline uppercase tracking-widest font-bold">
+              Book Now →
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

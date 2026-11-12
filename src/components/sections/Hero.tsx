@@ -7,9 +7,9 @@ export default function Hero() {
       {/* High-Performance Hero Background Image */}
       <div className="absolute inset-0 z-0">
         <OptimizedPicture
-          avifSrc="/images/hero/band.avif"
-          webpSrc="/images/hero/band.webp"
-          fallbackSrc="/images/hero/band.png"
+          avifSrc="/images/livemusic/bg.avif"
+          webpSrc="/images/livemusic/bg.webp"
+          fallbackSrc="/images/livemusic/bg.jpg"
           alt="Maritini Lounge & Garden Restaurant"
           eager={true}
           className="w-full h-full object-cover opacity-80 brightness-90 contrast-105"

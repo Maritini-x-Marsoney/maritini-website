@@ -11,14 +11,10 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -27,10 +23,10 @@ export default function Navbar() {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
 
@@ -38,15 +34,20 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled || mobileMenuOpen
+          mobileMenuOpen
+            ? "bg-[#1A1C22] border-b border-white/10"
+            : isScrolled
             ? "bg-[#1A1C22]/95 backdrop-blur-md border-b border-white/10 shadow-lg"
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between relative z-50">
-          
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
           {/* Brand Logo Container */}
-          <Link href="/" className="flex items-center" onClick={() => setMobileMenuOpen(false)}>
+          <Link
+            href="/"
+            className="flex items-center"
+            onClick={() => setMobileMenuOpen(false)}
+          >
             <Image
               src="/images/Maritini logo.png"
               alt="Maritini Lounge & Garden Logo"
@@ -58,7 +59,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-8">
             {siteConfig.navLinks.map((link) => (
               <Link
                 key={link.label}
@@ -70,8 +71,8 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden lg:block">
+          {/* Desktop CTA Button */}
+          <div className="hidden md:block">
             <a
               href="/#booking"
               className="bg-[#D9823B] hover:bg-[#C5702A] text-[#1A1C22] font-bold text-xs uppercase tracking-widest px-6 py-2.5 rounded-full transition-all shadow-md inline-block"
@@ -82,35 +83,47 @@ export default function Navbar() {
 
           {/* Mobile Hamburger Button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            onTouchStart={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            className="lg:hidden text-[#F5F5F0] p-4 -mr-2 focus:outline-none relative z-50 cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden text-[#F5F5F0] p-2 -mr-2 focus:outline-none cursor-pointer touch-manipulation"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
             type="button"
           >
-            <svg className="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               )}
             </svg>
           </button>
         </div>
       </header>
 
-      {/* Modern Fixed Full-Height Mobile Drawer */}
+      {/* Mobile Drawer moved OUTSIDE <header> so backdrop-blur never traps it */}
       <div
-        className={`fixed inset-0 bg-[#1A1C22] z-40 flex flex-col justify-center px-8 transition-all duration-300 ease-in-out lg:hidden ${
-          mobileMenuOpen 
-            ? "opacity-100 translate-y-0 visible pointer-events-auto block" 
-            : "opacity-0 -translate-y-10 invisible pointer-events-none hidden"
+        className={`fixed inset-0 h-dvh bg-[#1A1C22] z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
+          mobileMenuOpen
+            ? "opacity-100 translate-y-0 pointer-events-auto visible"
+            : "opacity-0 -translate-y-4 pointer-events-none invisible"
         }`}
       >
-        <div className="flex flex-col space-y-6 text-center w-full max-w-xs mx-auto">
+        <div className="flex flex-col space-y-6 text-center w-full max-w-xs mx-auto pt-16">
           {siteConfig.navLinks.map((link) => (
             <Link
               key={link.label}
@@ -121,7 +134,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          
+
           {/* Mobile CTA Button */}
           <a
             href="/#booking"
