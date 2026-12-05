@@ -37,7 +37,7 @@ export default function Menu() {
           {/* Added Left Column CTA */}
           <div>
             <Link
-              href="#booking"
+              href="/menu"
               className="inline-flex items-center gap-2 border border-[#D9823B] text-[#D9823B] hover:bg-[#D9823B] hover:text-[#1A1C22] transition-all text-xs uppercase tracking-widest font-bold px-7 py-3.5 rounded-full"
             >
               Explore the Full Menu <span>→</span>
@@ -87,7 +87,7 @@ export default function Menu() {
               A taste of the full selection
             </span>
             <Link
-              href="#booking"
+              href="/menu"
               className="text-[#D9823B] hover:text-[#F5F5F0] uppercase tracking-widest font-bold transition-colors flex items-center gap-1"
             >
               View Every Item <span>→</span>

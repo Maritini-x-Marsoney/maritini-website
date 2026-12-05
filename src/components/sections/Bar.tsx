@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function Bar() {
@@ -13,7 +14,7 @@ export default function Bar() {
   return (
     <section id="bar" className="bg-[#24272E] py-12 px-6 lg:px-12 border-b border-white/10 select-none">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
+
         {/* Left Visual Banner - Changed to aspect-3/2 for a shorter layout footprint */}
         <div className="lg:col-span-6 relative aspect-[3/2] w-full rounded-3xl overflow-hidden border border-white/10 shadow-xl">
           <OptimizedPicture
@@ -46,8 +47,8 @@ export default function Bar() {
           {/* 2-Column Menu Layout - Drastically halves vertical space used */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-white/10 pt-2 mb-6">
             {barOfferings.map((item, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="py-3 flex justify-between items-center border-b border-white/10 group cursor-pointer transition-colors"
               >
                 <span className="text-xs md:text-sm font-sans text-[#F5F5F0] group-hover:text-[#D9823B] transition-colors">
@@ -60,9 +61,18 @@ export default function Bar() {
             ))}
           </div>
 
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9823B] font-medium block">
-            Open Daily · Noon - Late
-          </span>
+          {/* Opening hours + link to the full drinks menu */}
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9823B] font-medium block">
+              Open Daily · Noon - Late
+            </span>
+            <Link
+              href="/menu?section=drinks"
+              className="inline-flex items-center gap-2 border border-[#D9823B] text-[#D9823B] hover:bg-[#D9823B] hover:text-[#1A1C22] transition-all text-xs uppercase tracking-widest font-bold px-7 py-3.5 rounded-full"
+            >
+              See the Drinks Menu <span>→</span>
+            </Link>
+          </div>
         </div>
 
       </div>

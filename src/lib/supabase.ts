@@ -22,6 +22,31 @@ export type Poster = {
   created_at: string;
 };
 
+/* Menu: one row in "menu_categories" */
+export type MenuCategory = {
+  id: string;
+  section: "food" | "drinks";
+  name: string;
+  note: string | null; // e.g. "Served with ugali, chapati, potato wedges or rice."
+  sort_order: number;
+};
+
+/* Menu: one row in "menu_items" */
+export type MenuItem = {
+  id: string;
+  category_id: string;
+  name: string;
+  description: string | null;
+  price: number; // in KSh, whole shillings
+  is_available: boolean; // false = hidden from the website
+  sort_order: number;
+};
+
+/* 1600 → "KSh 1,600" */
+export function formatPrice(price: number): string {
+  return `KSh ${price.toLocaleString("en-KE")}`;
+}
+
 /* Today's date in Kenya as "YYYY-MM-DD", whatever timezone the visitor's device is in */
 export function todayInNairobi(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });

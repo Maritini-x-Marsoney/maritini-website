@@ -252,7 +252,7 @@ export default function WhatsOnPage() {
                 RESERVE A TABLE
               </Link>
               <Link
-                href="/#menu"
+                href="/menu"
                 className="border border-white/20 hover:border-[#D9823B] text-[#F5F5F0] font-bold text-xs uppercase tracking-widest px-7 py-3.5 rounded-full transition-all"
               >
                 BROWSE THE MENU
