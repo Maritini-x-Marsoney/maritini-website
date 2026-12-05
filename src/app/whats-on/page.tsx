@@ -1,15 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
-export default function WhatsOnPage() {
-  const [activeFilter, setActiveFilter] = useState("ALL");
+/* ------------------------------------------------------------------
+   POSTERS — the weekly updates.
+   For now, add posters here (image goes in /public/images/posters/).
+   Later, this list will come from the staff upload page instead,
+   with exactly the same fields.
+------------------------------------------------------------------- */
+type Poster = {
+  id: string;
+  title: string; // used for alt text + caption
+  image: string; // path or URL to the poster image
+  endsOn: string; // "YYYY-MM-DD" — poster hides itself after this day
+  label?: string; // optional, e.g. "This weekend", "Sat 13 Dec"
+};
 
-  // Section 1: Curated Spotlight Pillars
+const POSTERS: Poster[] = [
+  {
+    id: "weekend-specials",
+    title: "Weekend Specials",
+    image: "/images/posters/weekend-specials.jpg",
+    endsOn: "2026-12-07",
+    label: "This weekend",
+  },
+];
+
+const PHONE_DISPLAY = "0740 129 040";
+const PHONE_TEL = "+254740129040";
+const WHATSAPP_URL = "https://wa.me/254740129040";
+
+function formatEndDate(dateStr: string) {
+  return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-KE", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
+}
+
+export default function WhatsOnPage() {
+  const [openPoster, setOpenPoster] = useState<Poster | null>(null);
+
+  // Only show posters that haven't expired yet (still visible all day on endsOn)
+  const currentPosters = useMemo(() => {
+    const now = new Date();
+    return POSTERS.filter((p) => new Date(`${p.endsOn}T23:59:59`) >= now);
+  }, []);
+
+  // Close the full-screen poster with Esc, and stop the page scrolling behind it
+  useEffect(() => {
+    if (!openPoster) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenPoster(null);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [openPoster]);
+
+  // Section 1: Curated Spotlight Pillars (standing offers that don't change weekly)
   const spotlightHappenings = [
     {
       id: "brunch",
@@ -40,144 +94,20 @@ export default function WhatsOnPage() {
     },
   ];
 
-  // Section 3: Filterable Categories & Events
-  const categories = [
-    { id: "ALL", label: "ALL" },
-    { id: "LIVE RHUMBA", label: "LIVE RHUMBA" },
-    { id: "FAMILY & SUNDAY", label: "FAMILY & SUNDAY" },
-    { id: "WEEKLY SESSIONS", label: "WEEKLY SESSIONS" },
-    { id: "SPORT & SPECIALS", label: "SPORT & SPECIALS" },
-  ];
-
-  const programEvents = [
-    {
-      id: "sound-afrique",
-      topBadge: "RESIDENT BAND",
-      category: "LIVE RHUMBA",
-      title: "Sound Afrique Band Live",
-      description:
-        "Maritini's resident band brings timeless live Rhumba to the garden for Bungoma's signature grown-up weekend.",
-      when: "Every Friday & Saturday",
-      time: "Evening until late",
-      image: "sound-afrique",
-    },
-    {
-      id: "sunday-brunch",
-      topBadge: "SUNDAY RITUAL",
-      category: "FAMILY & SUNDAY",
-      title: "Sunday Brunch & Family Time",
-      description:
-        "A relaxed family brunch with generous plates, garden seating, and selected family fun days throughout the season.",
-      when: "Every Sunday",
-      time: "9 AM - 2 PM",
-      image: "brunch",
-    },
-    {
-      id: "open-mic",
-      topBadge: "MIDWEEK",
-      category: "WEEKLY SESSIONS",
-      title: "Open Mic Sessions",
-      description:
-        "Your voices, beautiful faces, and an easy midweek atmosphere in the garden restaurant with signature cocktails.",
-      when: "Wednesdays",
-      time: "Evenings",
-      image: "open-mic",
-    },
-    {
-      id: "guest-rhumba",
-      topBadge: "SPECIAL GUEST",
-      category: "LIVE RHUMBA",
-      title: "Guest Rhumba Nights",
-      description:
-        "Special appearances from invited Rhumba singers alongside the Sound Afrique Band.",
-      when: "Selected dates",
-      time: "Announced weekly",
-      image: "guest-rhumba",
-    },
-    {
-      id: "family-fun",
-      topBadge: "SPECIAL SUNDAYS",
-      category: "FAMILY & SUNDAY",
-      title: "Family Fun Days",
-      description:
-        "Garden activities, family platters, and inflatable pools on Sundays.",
-      when: "Selected Sundays",
-      time: "Daytime",
-      image: "family-fun",
-    },
-    {
-      id: "epl-matchdays",
-      topBadge: "LIVE MATCHES",
-      category: "SPORT & SPECIALS",
-      title: "Big-screen EPL",
-      description:
-        "The weekend's biggest fixtures on the big screen with full bar service and food from the kitchen.",
-      when: "Live match days",
-      time: "Kick-off times vary",
-      image: "epl",
-    },
-  ];
-
-  const filteredEvents =
-    activeFilter === "ALL"
-      ? programEvents
-      : programEvents.filter((e) => e.category === activeFilter);
-
   return (
     <div className="min-h-screen bg-[#1A1C22] text-[#F5F5F0]">
       <Navbar />
 
-      {/* Hero Banner: Full viewport height, reduced dark hue & no harsh border line */}
-      <section className="relative min-h-[90vh] lg:min-h-screen w-full flex flex-col justify-center pt-28 pb-16 px-6 lg:px-16 overflow-hidden">
-        {/* Background Visual */}
-        <div className="absolute inset-0 z-0">
-          <OptimizedPicture
-            avifSrc="/images/livemusic/bg.avif"
-            webpSrc="/images/livemusic/bgbg.webp"
-            fallbackSrc="/images/events/livemusic/bg.jpg"
-            alt="What's on at Maritini"
-            eager={true}
-            className="w-full h-full object-cover opacity-75 brightness-95 contrast-105"
-          />
-          {/* Natural Vignette for Contrast */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1A1C22] via-[#1A1C22]/70 to-transparent z-10" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1A1C22]/40 via-transparent to-[#1A1C22] z-10" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-20 max-w-7xl mx-auto w-full text-left">
-          <Link
-            href="/"
-            className="text-[11px] uppercase tracking-[0.25em] text-[#A7A9AD] hover:text-[#D9823B] transition-colors font-medium inline-block mb-8"
-          >
-            ← BACK TO THE LOUNGE
-          </Link>
-
-          <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-4">
-            CURRENT HAPPENINGS · SOMETHING DIFFERENT
-          </span>
-
-          <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#F5F5F0] leading-tight mb-6 max-w-3xl">
-            What's on <br />
-            <span className="italic font-normal">at Maritini.</span>
-          </h1>
-
-          <p className="text-[#A7A9AD] text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed font-light">
-            Live Rhumba, familiar faces, family Sundays, match days, and special guests; planned with enough room to settle in and enjoy the evening.
-          </p>
-        </div>
-      </section>
-
-      {/* SECTION 1: The Curated Spotlight (Fits comfortably on a single screen view) */}
-      <section className="py-12 lg:py-16 px-6 lg:px-16 max-w-7xl mx-auto text-left select-none border-t border-white/10">
+      {/* SECTION 1: Weekend Spotlight — first thing guests see (top padding clears the navbar) */}
+      <section className="pt-32 lg:pt-40 pb-12 lg:pb-16 px-6 lg:px-16 max-w-7xl mx-auto text-left select-none">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
-            WEEKEND SPOTLIGHT
+            WHAT&apos;S ON · WEEKEND SPOTLIGHT
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F5F5F0] leading-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#F5F5F0] leading-tight">
             Weekend happenings <br />
-            <span className="italic font-normal text-[#F5F5F0]">you won't want to miss.</span>
-          </h2>
+            <span className="italic font-normal text-[#F5F5F0]">you won&apos;t want to miss.</span>
+          </h1>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
@@ -198,7 +128,7 @@ export default function WhatsOnPage() {
                     webpSrc={`/images/events/${event.id}.webp`}
                     fallbackSrc={`/images/events/${event.id}.jpg`}
                     alt={event.title}
-                    eager={false}
+                    eager={true}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -231,7 +161,89 @@ export default function WhatsOnPage() {
         </div>
       </section>
 
-      {/* SECTION 2: Live Signature Banner */}
+      {/* SECTION 2: This Week — weekly posters */}
+      <section id="this-week" className="py-16 lg:py-20 px-6 lg:px-16 max-w-7xl mx-auto text-left border-t border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
+              LATEST UPDATES
+            </span>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#F5F5F0]">
+              This week <br />
+              <span className="italic font-normal">at Maritini.</span>
+            </h2>
+          </div>
+
+          <p className="text-[#A7A9AD] text-xs sm:text-sm max-w-md font-light leading-relaxed">
+            Specials, live nights, guest artists and match days; fresh every week. Tap a poster to view it in full.
+          </p>
+        </div>
+
+        {currentPosters.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+            {currentPosters.map((poster) => (
+              <div
+                key={poster.id}
+                className="bg-[#24272E] border border-white/10 rounded-3xl overflow-hidden flex flex-col group hover:border-[#D9823B]/40 transition-colors"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenPoster(poster)}
+                  className="relative block w-full overflow-hidden bg-[#1A1C22] cursor-zoom-in"
+                  aria-label={`View ${poster.title} poster in full`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={poster.image}
+                    alt={`${poster.title} poster`}
+                    loading="lazy"
+                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                  {poster.label && (
+                    <span className="absolute top-4 left-4 bg-[#1A1C22]/80 backdrop-blur-md border border-white/10 text-[#F5F5F0] text-[9px] uppercase tracking-widest px-3 py-1.5 rounded-full font-bold">
+                      {poster.label}
+                    </span>
+                  )}
+                </button>
+
+                <div className="p-5 flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-serif text-lg text-[#F5F5F0] leading-snug">
+                      {poster.title}
+                    </h3>
+                    <span className="text-[9px] uppercase tracking-wider text-[#A7A9AD]">
+                      Until {formatEndDate(poster.endsOn)}
+                    </span>
+                  </div>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 text-[10px] uppercase tracking-widest text-[#D9823B] hover:text-[#F5F5F0] font-bold transition-colors"
+                  >
+                    WHATSAPP US →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="border border-dashed border-white/15 rounded-3xl py-16 px-6 text-center">
+            <p className="font-serif text-2xl text-[#F5F5F0] mb-2">
+              New updates are on the way.
+            </p>
+            <p className="text-xs sm:text-sm text-[#A7A9AD] font-light">
+              Check back soon, or call us on{" "}
+              <a href={`tel:${PHONE_TEL}`} className="text-[#D9823B] hover:text-[#F5F5F0] transition-colors">
+                {PHONE_DISPLAY}
+              </a>{" "}
+              to hear what&apos;s happening this week.
+            </p>
+          </div>
+        )}
+      </section>
+
+      {/* SECTION 3: Live Signature Banner */}
       <section className="bg-[#24272E] py-16 px-6 lg:px-16 border-y border-white/10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
           <div className="lg:col-span-7">
@@ -266,110 +278,34 @@ export default function WhatsOnPage() {
         </div>
       </section>
 
-      {/* SECTION 3: Filterable Programme Catalog */}
-      <section className="py-20 px-6 lg:px-16 max-w-7xl mx-auto text-left">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-2">
-              THE PROGRAMME
-            </span>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#F5F5F0]">
-              Find your reason <br />
-              <span className="italic font-normal">to come by.</span>
-            </h2>
-          </div>
-
-          <p className="text-[#A7A9AD] text-xs sm:text-sm max-w-md font-light leading-relaxed">
-            Sound Afrique Band is at the heart of our weekends, with guest singers and themed days added throughout the season. Follow our current programme here.
-          </p>
-        </div>
-
-        {/* Filter Pills */}
-        <div className="flex flex-wrap gap-3 mb-12 border-b border-white/10 pb-6">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveFilter(cat.id)}
-              className={`text-[10px] uppercase tracking-widest px-5 py-2.5 rounded-full font-semibold transition-all ${
-                activeFilter === cat.id
-                  ? "bg-[#D9823B] text-[#1A1C22]"
-                  : "bg-[#24272E] text-[#A7A9AD] hover:text-[#F5F5F0] border border-white/5"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Event Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredEvents.map((item) => (
-            <div
-              key={item.id}
-              className="bg-[#24272E] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-[#D9823B]/40 transition-colors"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1A1C22]">
-                <OptimizedPicture
-                  avifSrc={`/images/events/${item.image}.avif`}
-                  webpSrc={`/images/events/${item.image}.webp`}
-                  fallbackSrc={`/images/events/${item.image}.jpg`}
-                  alt={item.title}
-                  eager={false}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                {item.topBadge && (
-                  <span className="absolute top-4 left-4 bg-[#1A1C22]/80 backdrop-blur-md border border-white/10 text-[#F5F5F0] text-[9px] uppercase tracking-widest px-3 py-1.5 rounded-full font-bold">
-                    {item.topBadge}
-                  </span>
-                )}
-              </div>
-
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-[#D9823B] font-bold block mb-2">
-                    {item.category}
-                  </span>
-                  <h3 className="font-serif text-2xl text-[#F5F5F0] mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#A7A9AD] leading-relaxed font-light mb-6">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="border-t border-white/10 pt-4 grid grid-cols-2 gap-4 text-left">
-                  <div>
-                    <span className="text-[9px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
-                      WHEN
-                    </span>
-                    <p className="text-xs text-[#F5F5F0] font-medium">
-                      {item.when}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-[9px] uppercase tracking-wider text-[#A7A9AD] block mb-1">
-                      TIME
-                    </span>
-                    <p className="text-xs text-[#F5F5F0] font-medium">
-                      {item.time}
-                    </p>
-                  </div>
-                </div>
-
-                <Link
-                  href="/#booking"
-                  className="mt-6 text-[10px] uppercase tracking-widest text-[#D9823B] hover:text-[#F5F5F0] font-bold transition-colors block text-left"
-                >
-                  RESERVE A TABLE →
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* SECTION 4: Location & Global Footer Utility */}
       <Footer />
+
+      {/* Full-screen poster viewer */}
+      {openPoster && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          onClick={() => setOpenPoster(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${openPoster.title} poster`}
+        >
+          <button
+            type="button"
+            onClick={() => setOpenPoster(null)}
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 text-[#F5F5F0] hover:text-[#D9823B] text-[11px] uppercase tracking-widest font-bold bg-[#1A1C22]/80 border border-white/10 rounded-full px-4 py-2 transition-colors"
+          >
+            CLOSE ✕
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={openPoster.image}
+            alt={`${openPoster.title} poster`}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] max-w-full w-auto h-auto rounded-2xl shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }
