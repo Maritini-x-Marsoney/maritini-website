@@ -48,19 +48,19 @@ export const siteConfig = {
   // Menu Section
   menu: {
     grill: [
-      { name: "Nyama Choma Platter", description: "Slow-grilled goat, kachumbari, ugali & greens", price: "KSh 1,200" },
-      { name: "Maritini Grilled Chicken", description: "Half chicken, garden salad & seasoned fries", price: "KSh 950" },
-      { name: "Beef Mishkaki", description: "Spiced beef skewers, pili pili & fries", price: "KSh 750" },
+      { name: "Mbuzi Choma 1/2", description: "Slow-grilled goat, ugali and kachumbari", price: "KSh 750" },
+      { name: "Mbuzi Choma (Mkono)", description: "A whole leg of goat off the grill, made for sharing", price: "KSh 2000" },
+      { name: "Pork Ribs / Chops", description: "Served with ugali, chapati, potato wedges, fries or rice", price: "KSh 750" },
     ],
     favourites: [
-      { name: "Kuku Kienyeji", description: "Served with either ugali, chapati, potato wedges, fries or rice", price: "KSh 400" },
-      { name: "Pork Medium", description: "Served with either ugali, chapati, potato wedges, fries or rice", price: "KSh 700" },
-      { name: "Mbuzi", description: "Served with either ugali, chapati, potato wedges, fries or rice", price: "KSh 450"},
+      { name: "Fish (Tilapia Kachero)", description: "Jumbo whole tilapia with ugali, fries or rice", price: "KSh 1600" },
+      { name: "Tumbukiza 1/2", description: "Slow-stimmered stew, the Western Kenya favourite", price: "KSh 700" },
+      { name: "Chicken Biryani", description: "Fragrant rice dish with tender chicken pieces", price: "KSh 1500" },
     ],
     drinks: [
-      { name: "Tusker Lager (Cold)", description: "500ml local favorite", price: "KSh 300" },
-      { name: "Maritini Special Cocktail", description: "Fermented makali, pineapple & mint splash", price: "KSh 300" },
-      { name: "Long Island", description: "Tequilla, vodka, gin, run, whisky", price: "KSh 500" },
+      { name: "Lumboka Legend", description: "House special: makali, fresh fruits and lime", price: "KSh 400" },
+      { name: "Maritini Special", description: "Fermented makali, pineapple watermelon & pawpaw", price: "KSh 300" },
+      { name: "Tusker lager", description: "Always cold", price: "KSh 300" },
     ],
   },
 
