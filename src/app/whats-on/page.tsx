@@ -1,54 +1,32 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
-
-/* ------------------------------------------------------------------
-   POSTERS — the weekly updates.
-   For now, add posters here (image goes in /public/images/posters/).
-   Later, this list will come from the staff upload page instead,
-   with exactly the same fields.
-------------------------------------------------------------------- */
-type Poster = {
-  id: string;
-  title: string; // used for alt text + caption
-  image: string; // path or URL to the poster image
-  endsOn: string; // "YYYY-MM-DD" — poster hides itself after this day
-  label?: string; // optional, e.g. "This weekend", "Sat 13 Dec"
-};
-
-const POSTERS: Poster[] = [
-  {
-    id: "weekend-specials",
-    title: "Weekend Specials",
-    image: "/images/posters/weekend-specials.jpg",
-    endsOn: "2026-12-07",
-    label: "This weekend",
-  },
-];
+import { supabase, formatDay, todayInNairobi, type Poster } from "@/lib/supabase";
 
 const PHONE_DISPLAY = "0740 129 040";
 const PHONE_TEL = "+254740129040";
 const WHATSAPP_URL = "https://wa.me/254740129040";
 
-function formatEndDate(dateStr: string) {
-  return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-KE", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-  });
-}
-
 export default function WhatsOnPage() {
   const [openPoster, setOpenPoster] = useState<Poster | null>(null);
+  const [currentPosters, setCurrentPosters] = useState<Poster[]>([]);
+  const [loadingPosters, setLoadingPosters] = useState(true);
 
-  // Only show posters that haven't expired yet (still visible all day on endsOn)
-  const currentPosters = useMemo(() => {
-    const now = new Date();
-    return POSTERS.filter((p) => new Date(`${p.endsOn}T23:59:59`) >= now);
+  // Load posters uploaded from the staff portal that haven't ended yet
+  useEffect(() => {
+    supabase
+      .from("posters")
+      .select("*")
+      .gte("ends_on", todayInNairobi())
+      .order("created_at", { ascending: false })
+      .then(({ data }) => {
+        setCurrentPosters((data as Poster[]) ?? []);
+        setLoadingPosters(false);
+      });
   }, []);
 
   // Close the full-screen poster with Esc, and stop the page scrolling behind it
@@ -179,7 +157,13 @@ export default function WhatsOnPage() {
           </p>
         </div>
 
-        {currentPosters.length > 0 ? (
+        {loadingPosters ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="aspect-[3/4] rounded-3xl bg-[#24272E] border border-white/10 animate-pulse" />
+            ))}
+          </div>
+        ) : currentPosters.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
             {currentPosters.map((poster) => (
               <div
@@ -194,7 +178,7 @@ export default function WhatsOnPage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={poster.image}
+                    src={poster.image_url}
                     alt={`${poster.title} poster`}
                     loading="lazy"
                     className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500"
@@ -212,7 +196,7 @@ export default function WhatsOnPage() {
                       {poster.title}
                     </h3>
                     <span className="text-[9px] uppercase tracking-wider text-[#A7A9AD]">
-                      Until {formatEndDate(poster.endsOn)}
+                      Until {formatDay(poster.ends_on)}
                     </span>
                   </div>
                   <a
@@ -299,7 +283,7 @@ export default function WhatsOnPage() {
           </button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={openPoster.image}
+            src={openPoster.image_url}
             alt={`${openPoster.title} poster`}
             onClick={(e) => e.stopPropagation()}
             className="max-h-[90vh] max-w-full w-auto h-auto rounded-2xl shadow-2xl"
