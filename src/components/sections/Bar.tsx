@@ -3,12 +3,12 @@ import { OptimizedPicture } from "@/components/ui/OptimizedMedia";
 
 export default function Bar() {
   const barOfferings = [
-    { title: "Tusker & local beers", detail: "Always cold" },
-    { title: "Cocktails & mocktails", detail: "Ask the barman" },
-    { title: "Spirits & whisky", detail: "Full selection" },
+    { title: "Tusker & local beers", detail: "From KSh 300" },
+    { title: "House cocktails", detail: "From KSh 300" },
+    { title: "Whisky, gin & cognac", detail: "100+ labels" },
+    { title: "Wines & bubbly", detail: "From KSh 1,500" },
+    { title: "Mocktails & fresh juice", detail: "From KSh 200" },
     { title: "Daily happy hour", detail: "Until 7 PM" },
-    { title: "Fresh juice & sodas", detail: "Daily" },
-    { title: "Beer, chaser & choma deals", detail: "Selected offers" },
   ];
 
   return (
@@ -47,9 +47,10 @@ export default function Bar() {
           {/* 2-Column Menu Layout - Drastically halves vertical space used */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-white/10 pt-2 mb-6">
             {barOfferings.map((item, idx) => (
-              <div
+              <Link
                 key={idx}
-                className="py-3 flex justify-between items-center border-b border-white/10 group cursor-pointer transition-colors"
+                href="/menu?section=drinks"
+                className="py-3 flex justify-between items-center border-b border-white/10 group transition-colors"
               >
                 <span className="text-xs md:text-sm font-sans text-[#F5F5F0] group-hover:text-[#D9823B] transition-colors">
                   {item.title}
@@ -57,7 +58,7 @@ export default function Bar() {
                 <span className="text-[11px] text-[#A7A9AD] font-serif italic group-hover:text-[#F5F5F0] transition-colors pl-2">
                   {item.detail}
                 </span>
-              </div>
+              </Link>
             ))}
           </div>
 
