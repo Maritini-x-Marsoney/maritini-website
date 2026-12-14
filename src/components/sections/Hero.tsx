@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { OptimizedPicture } from "../ui/OptimizedMedia";
+import HeroAnnouncement from "./HeroAnnouncement";
 
 export default function Hero() {
   return (
@@ -25,6 +26,9 @@ export default function Hero() {
       {/* Main Hero Banner Content */}
       <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex-1 flex flex-col justify-center text-left">
         <div className="max-w-4xl">
+          {/* Latest What's On poster (hidden when nothing is live) */}
+          <HeroAnnouncement />
+
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-6">
             Bungoma, Kenya · Something Different
           </span>
