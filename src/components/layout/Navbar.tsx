@@ -66,6 +66,19 @@ export default function Navbar() {
     });
   };
 
+  // "Home" in the phone menu: on the home page, glide back to the top; elsewhere, go to "/"
+  const handleHomeClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (window.location.pathname !== "/") return;
+    e.preventDefault();
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.pushState(null, "", "/");
+    });
+  };
+
   const toggle = () => setOpen((prev) => !prev);
 
   const hamburgerIcon = (isOpen: boolean) => (
@@ -129,6 +142,16 @@ export default function Navbar() {
       </button>
 
       <nav className="flex flex-col space-y-6 text-center w-full max-w-xs mx-auto">
+        {/* Home: phone menu only (on desktop the logo does this) */}
+        <Link
+          href="/"
+          onClick={handleHomeClick}
+          tabIndex={open ? 0 : -1}
+          className="block text-base uppercase tracking-[0.2em] font-medium text-[#F5F5F0] hover:text-[#D9823B] transition-colors py-2"
+        >
+          Home
+        </Link>
+
         {siteConfig.navLinks.map((link) => (
           <Link
             key={link.label}
