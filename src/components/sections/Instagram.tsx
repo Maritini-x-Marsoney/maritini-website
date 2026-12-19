@@ -26,7 +26,7 @@ export default function Instagram() {
         <div className="flex flex-col sm:flex-row justify-between sm:items-end mb-6 gap-4">
           <div>
             <span className="text-[11px] uppercase tracking-[0.25em] text-[#D9823B] font-medium block mb-1">
-              From Our Instagram & TikTok
+              From Our Instagram & Facebook
             </span>
             <h2 className="font-serif text-3xl md:text-5xl text-[#F5F5F0] leading-tight">
               See what's{" "}
