@@ -5,9 +5,16 @@ import MenuBrowser from "@/components/menu/MenuBrowser";
 import { supabase, type MenuCategory, type MenuItem } from "@/lib/supabase";
 
 export const metadata: Metadata = {
-  title: "Menu · Maritini Lounge & Garden Restaurant",
+  title: "Menu: Food, Cocktails & Drinks",
   description:
-    "Food and drinks at Maritini, Bungoma: jumbo dishes, mbuzi choma, kienyeji, Indian dishes, pizza, house cocktails, beers, wines and spirits.",
+    "The full Maritini menu with prices: jumbo dishes, mbuzi choma, kienyeji, Indian dishes, pizza, house cocktails, beers, wines and spirits. Bungoma.",
+  alternates: { canonical: "/menu" },
+  openGraph: {
+    url: "/menu",
+    title: "The Maritini Menu | Bungoma",
+    description: "Kenyan favourites, jumbo dishes, house cocktails and a full bar, with prices.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The Maritini, Home of Rhumba in Bungoma" }],
+  },
 };
 
 // Staff edits show on the website within 60 seconds

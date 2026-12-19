@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 // Keeps the staff portal out of Google and other search engines
 export const metadata: Metadata = {
-  title: "Staff Portal · Maritini",
+  title: { absolute: "Staff Portal · Maritini" },
   robots: { index: false, follow: false },
 };
 
