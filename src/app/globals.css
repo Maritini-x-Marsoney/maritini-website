@@ -46,3 +46,8 @@
   .text-muted-custom { color: #A7A9AD; }
   .border-subtle { border-color: rgba(255, 255, 255, 0.10); }
 }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
