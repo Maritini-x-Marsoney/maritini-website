@@ -7,7 +7,7 @@ const items: { num: string; title: string; desc: string; icon: keyof typeof icon
   { num: "03", title: "Kenyan Kitchen", desc: "Local favourites & choma", icon: "flame", theme: "charcoal", shape: "soft" },
   { num: "04", title: "Live EPL", desc: "Big-screen match days", icon: "screen", theme: "cocoa", shape: "sweep" },
   { num: "05", title: "Open Mic", desc: "Acoustic music on Wednesdays", icon: "mic", theme: "cream", shape: "arch" },
-  { num: "06", title: "Pack & Chill", desc: "Drive-ins on select days", icon: "car", theme: "charcoal", shape: "leafAlt" },
+  { num: "06", title: "Park & Chill", desc: "Drive-ins on select days", icon: "car", theme: "charcoal", shape: "leafAlt" },
 ];
 
 /* Card shapes: an architectural set that echoes the arches used elsewhere on the site */
