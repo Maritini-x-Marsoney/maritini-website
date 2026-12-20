@@ -121,7 +121,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs text-[#A7A9AD]">
               <li>{siteConfig.whatsapp}</li>
               <li>{siteConfig.email}</li>
-              <li><a href="https://instagram.com/themaritinilounge" target="_blank" rel="noreferrer" className="hover:text-[#F5F5F0] transition-colors">Instagram</a></li>
+              <li><a href="https://www.instagram.com/maritini_lounge" target="_blank" rel="noreferrer" className="hover:text-[#F5F5F0] transition-colors">Instagram</a></li>
             </ul>
           </div>
         </div>
